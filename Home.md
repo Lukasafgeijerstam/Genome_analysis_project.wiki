@@ -12,12 +12,21 @@ This project aims at recreating parts of the genomic and transcriptomic part of 
 The main steps carried out in the project are:
 * De novo assembly of long reads obtained using Nanopore sequencing, followed by polishing with short Illumina reads.
 * Transcriptomics and differential expression analyses of a hyperproducer S. rimosus (HP126) compared to the wild-type strain (R7).
-* Synteny comparison between hyperproducer S. rimosus and the wild-type strain.
+* Synteny comparison between hyperproducer _S. rimosus_ and the wild-type strain.
 
 
 ### 2. **Data types**
 
+The raw data used in the project are fastq-files from both long- and short-read DNA sequencing data, as well as short-read RNA sequencing data. All of these files are presented in the table below. "R7" refers to the wild-type strain of _S. rimosus_, and "HP126" to the hyperproducing mutant.
 
+| File                         | Sequencing technology         | Size |
+|-------------------------------|------------------------------|---------------|
+| Long-read DNA seq. data (R7)                      | ONT GridION         | 1.9 GB   |
+| Long-read DNA seq. data (HP126)                   | ONT GridION         | 1.4 GB   |
+| Short-read DNA seq. data, forward strain (R7)     | Illumina MiSeq      | 470.2 MB |
+| Short-read DNA seq. data, backward strain (R7)    | Illumina MiSeq      | 470.2 MB |
+| Short-read DNA seq. data, forward strain (HP126)  | Illumina MiSeq      | 385.1 MB |
+| Short-read DNA seq. data, backward strain (HP126) | Illumina MiSeq      | 385.1 MB |
 
 ### 3. **Workflow**
 
@@ -28,7 +37,7 @@ The main steps in the genome analysis are presented below, together with the sof
 | Step                          | Tool(s)                      | Estimated Running Time |
 |-------------------------------|------------------------------|---------------|
 | Reads quality control     | FastQC                       | ~1 min    |
-| Preprocessing of reads    | Trimmomatic                  | ~10 min    |
+| Preprocessing of reads    | Trimmomatic, Porechop        | ~10 min (Trimmomatic) + ~2 hours (Porechop)    |
 | DNA assembly              | Flye, Pilon                  | ~2 hours (Flye) + 5 min (Pilon)    |
 | Assembly evaluation       | QUAST, MUMmerplot            | ~2 min    |
 | Annotation                | Prokka, eggNOGmapper         | ~2 min (Prokka) + ~13 hours (eggNOGmapper)    |
@@ -64,9 +73,10 @@ The time plan for this project is based on meeting the following deadlines formu
 | Github wiki finished             | 23/5                        |
 | Project presentation      | 28/5           | 
 
-Since different softwares have different running times, and all of these steps are new for me running this project, it is difficult to correctly assess how much time each step will require. Hence, these deadlines are seen as preliminary and will most likely not be followed completely during the project. 
+Since different softwares have different running times, and all of these steps are new for me running this project, it is difficult to correctly assess how much time each step will require. Hence, these deadlines are seen as preliminary and will most likely not be followed completely during the project. As detailed in the workflow section, the only step which is expected to take a significant amount of time is the annotation using eggNOGmapper (13 hours). This run will thus 
 
 5. **Data handling plan**
+
 How folders will be created etc
 
 ## **References**
