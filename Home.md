@@ -27,6 +27,14 @@ The raw data used in the project are fastq-files from both long- and short-read 
 | Short-read DNA seq. data, backward strain (R7)    | Illumina MiSeq      | 470.2 MB |
 | Short-read DNA seq. data, forward strain (HP126)  | Illumina MiSeq      | 385.1 MB |
 | Short-read DNA seq. data, backward strain (HP126) | Illumina MiSeq      | 385.1 MB |
+| RNA seq. data, replicate 1 (R7)                   | Illumina MiSeq      | 632.6 MB |
+| RNA seq. data, replicate 2 (R7)                   | Illumina MiSeq      | 623.1 MB |
+| RNA seq. data, replicate 3 (R7)                   | Illumina MiSeq      | 568.2 MB |
+| RNA seq. data, replicate 1 (HP126)                | Illumina MiSeq      | 580.3 MB |
+| RNA seq. data, replicate 2 (HP126)                | Illumina MiSeq      | 583.3 MB |
+| RNA seq. data, replicate 3 (HP126)                | Illumina MiSeq      | 623.9 MB |
+
+Corresponding metadata files were also obtained from https://www-ncbi-nlm-nih-gov.ezproxy.its.uu.se/sra, and these will be stored and used in the project. In addition to that, numerous files from assembly, annotation etc. will be generated during the project. 
 
 ### 3. **Workflow**
 
@@ -73,11 +81,17 @@ The time plan for this project is based on meeting the following deadlines formu
 | Github wiki finished             | 23/5                        |
 | Project presentation      | 28/5           | 
 
-Since different softwares have different running times, and all of these steps are new for me running this project, it is difficult to correctly assess how much time each step will require. Hence, these deadlines are seen as preliminary and will most likely not be followed completely during the project. As detailed in the workflow section, the only step which is expected to take a significant amount of time is the annotation using eggNOGmapper (13 hours). This run will thus 
+Since different softwares have different running times, and all of these steps are new for me running this project, it is difficult to correctly assess how much time each step will require. Hence, these deadlines are seen as preliminary and will most likely not be followed completely during the project. As detailed in the workflow section, the only step which is expected to take a significant amount of time is the annotation using eggNOGmapper (13 hours). This run will preferably be carried out over night, and thus requires a bit more planning. The running times for the other projects are significantly shorter, and will be carried out without extensive prior time planning. 
 
 5. **Data handling plan**
 
-How folders will be created etc
+A working directory in the HPC UPPMAX will be used during the project. Specific folders will be created for raw data and each part of the analysis (preprocessing, assembly, annotation etc.). Since raw data files are very large and the storage of the working directory in UPPMAX is limited to 32GB, soft links to these files located in another directory will be used. 
+
+Git will be continuosly used for version control during the project. 
 
 ## **References**
 
+"Systems biology of industrial oxytetracycline
+production in Streptomyces rimosus: the secrets
+of a mutagenized hyperproducer". Beganovic et al. Microbial Cell Factories (2023) 22:222
+https://doi.org/10.1186/s12934-023-02215-x. 
