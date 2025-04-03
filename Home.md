@@ -17,7 +17,7 @@ The main steps carried out in the project are:
 
 ### 2. **Data types**
 
-The raw data used in the project are fastq-files from both long- and short-read DNA sequencing data, as well as short-read RNA sequencing data. All of these files are presented in the table below. "R7" refers to the wild-type strain of _S. rimosus_, and "HP126" to the hyperproducing mutant.
+The raw data used in the project are fastq-files from both long- and short-read DNA sequencing data, as well as short-read RNA sequencing data. All of these files are presented in the table below, with details for each file obtained from https://www-ncbi-nlm-nih-gov.ezproxy.its.uu.se/sra. "R7" refers to the wild-type strain of _S. rimosus_, and "HP126" to the hyperproducing mutant.
 
 | File                         | Sequencing technology         | Size |
 |-------------------------------|------------------------------|---------------|
