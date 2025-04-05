@@ -23,10 +23,10 @@ The raw data used in the project are fastq-files from both long- and short-read 
 |-------------------------------|------------------------------|---------------|
 | Long-read DNA seq. data (R7)                      | ONT GridION         | 1.9 GB   |
 | Long-read DNA seq. data (HP126)                   | ONT GridION         | 1.4 GB   |
-| Short-read DNA seq. data, forward strain (R7)     | Illumina MiSeq      | 470.2 MB |
-| Short-read DNA seq. data, backward strain (R7)    | Illumina MiSeq      | 470.2 MB |
-| Short-read DNA seq. data, forward strain (HP126)  | Illumina MiSeq      | 385.1 MB |
-| Short-read DNA seq. data, backward strain (HP126) | Illumina MiSeq      | 385.1 MB |
+| Short-read DNA seq. data, forward strand (R7)     | Illumina MiSeq      | 470.2 MB |
+| Short-read DNA seq. data, backward strand (R7)    | Illumina MiSeq      | 470.2 MB |
+| Short-read DNA seq. data, forward strand (HP126)  | Illumina MiSeq      | 385.1 MB |
+| Short-read DNA seq. data, backward strand (HP126) | Illumina MiSeq      | 385.1 MB |
 | RNA seq. data, replicate 1 (R7)                   | Illumina MiSeq      | 632.6 MB |
 | RNA seq. data, replicate 2 (R7)                   | Illumina MiSeq      | 623.1 MB |
 | RNA seq. data, replicate 3 (R7)                   | Illumina MiSeq      | 568.2 MB |
