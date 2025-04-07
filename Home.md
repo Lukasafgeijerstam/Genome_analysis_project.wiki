@@ -109,6 +109,8 @@ A central parameter for read quality is the Q/phred score. This is a metric of t
 
 Another parameter of interest is GC-content, which can be measured both per position across all sequences and per sequence. A high or low GC-content can often lead to sequencing-related problems, meaning this metric is interesting to analyze. 
 
+Additionally, per sequence or per base N-content (unknown base) and sequence length distribution are parameters worth checking. 
+
 **Grade 5**
 
 1. *How is the quality of your data?*
