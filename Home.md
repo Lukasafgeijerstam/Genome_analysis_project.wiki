@@ -91,7 +91,7 @@ Git will be continuosly used for version control during the project.
 
 ## **Questions for higher grades**
 
-### **1.Reads quality control**
+### **1. Reads quality control**
 
 **Grade 4**
 
