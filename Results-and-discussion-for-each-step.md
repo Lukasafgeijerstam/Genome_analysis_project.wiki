@@ -1,4 +1,4 @@
-# *Genomic analysis*
+# Genomic analysis
 
 ## **1. Reads quality control**
 
@@ -10,4 +10,14 @@
 
 ## **5. Comparative genomics**
 
-# *Transcriptomic analysis*
+# Transcriptomic analysis
+
+## **1. Reads quality control**
+
+## **2. Reads preprocessing**
+
+## **3. RNA mapping**
+
+## **4. Read counting**
+
+## **5. Differential expression analysis**
