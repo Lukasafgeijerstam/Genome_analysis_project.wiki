@@ -84,10 +84,3 @@ Since different softwares have different running times, and all of these steps a
 A working directory in the HPC UPPMAX will be used during the project. Specific folders will be created for raw data and each part of the analysis (preprocessing, assembly, annotation etc.). Since raw data files are very large and the storage of the working directory in UPPMAX is limited to 32GB, soft links to these files located in another directory will be used. 
 
 Git will be continuosly used for version control during the project. 
-
-## **References**
-
-"Systems biology of industrial oxytetracycline
-production in Streptomyces rimosus: the secrets
-of a mutagenized hyperproducer". Beganovic et al. Microbial Cell Factories (2023) 22:222
-https://doi.org/10.1186/s12934-023-02215-x. 
