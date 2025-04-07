@@ -115,6 +115,8 @@ Additionally, per sequence or per base N-content (unknown base) and sequence len
 
 1. *How is the quality of your data?*
 
+With regards to the short read DNA raw data from Illumina sequencing, quality is generally quite good. The forward strand shows higher Q scores than the backward strand, both for the R7 (WT) and HP126 (mutant) strain. This is especially visible 
+
 2. *How important is read preprocessing for downstream analyses and why?* 
 
 3. *What can generate the “fails” in FastQC that you observe in your data? Can these cause any problems during subsequent analyses?*
