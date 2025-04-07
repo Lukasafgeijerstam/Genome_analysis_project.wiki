@@ -89,6 +89,38 @@ A working directory in the HPC UPPMAX will be used during the project. Specific 
 
 Git will be continuosly used for version control during the project. 
 
+## **Questions for higher grades**
+
+### **1.Reads quality control**
+
+**Grade 4**
+
+1. *What is the structure of a FASTQ file? How is the quality of the data stored in the FASTQ files and how are paired reads identified?*
+
+2. *What is read preprocessing?*
+
+3. *What parameters are of interest when looking into read quality?*
+
+**Grade 5**
+
+1. *How is the quality of your data?*
+
+2. *How important is read preprocessing for downstream analyses and why?* 
+
+3. *What can generate the “fails” in FastQC that you observe in your data? Can these cause any problems during subsequent analyses?*
+
+### **2. Reads preprocessing**
+
+**Grade 5**
+
+4. *How many reads have been discarded after trimming?* 
+
+5. *How can this affect your future analyses and results?* 
+
+6. *How is the quality of your data after trimming?* 
+
+7. *What quality threshold did you choose for the leading/trailing/slidingwindow parameters, and why?*
+
 ## **References**
 
 "Systems biology of industrial oxytetracycline
