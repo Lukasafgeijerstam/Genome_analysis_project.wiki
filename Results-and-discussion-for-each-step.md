@@ -6,7 +6,7 @@ FastQC has been run for both the short Illumina reads and the long Nanopore read
 
 ## **2. Reads preprocessing**
 
-For trimming of the short reads, Trimmomatic was used with the following parameters: ILLUMINACLIP:TruSeq3-PE.fa:2:30:10, LEADING:3, TRAILING:3 SLIDINGWINDOW:4:15, MINLEN:36. The adapters were assumed to come from the standard 
+For trimming of the short reads, Trimmomatic was used with the following parameters: ILLUMINACLIP:TruSeq3-PE.fa:2:30:10, LEADING:3, TRAILING:20 SLIDINGWINDOW:4:20, MINLEN:150. The adapters were assumed to come from the standard 
 
 After trimming, the quality of the trimmed reads were checked using FastQC. These output files are found in 02-trimmed_reads. Some general trends from these are shown in the graphs below:
 
