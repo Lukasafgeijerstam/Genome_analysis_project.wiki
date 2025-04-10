@@ -4,7 +4,7 @@
 
 FastQC has been run for both the short Illumina reads and the long Nanopore reads, for the R7 and HP126 strains. For the short reads, both the forward and reverse strands were analyzed. The resulting FastQC html-files can be found in this repository under 01-quality_control. A few representative graphs are shown below:
 
-<img width="600" alt="bild" src="https://github.com/user-attachments/assets/6b3e7b1d-7985-4128-9a78-12d2516d5865"> <img width="600" alt="bild" src="https://github.com/user-attachments/assets/25bd502a-9e07-48f4-8a6e-020543b93c42"> 
+<img width="500" alt="bild" src="https://github.com/user-attachments/assets/6b3e7b1d-7985-4128-9a78-12d2516d5865"> <img width="500" alt="bild" src="https://github.com/user-attachments/assets/25bd502a-9e07-48f4-8a6e-020543b93c42"> 
 
 **_Figure 1._** _The graph to the left shows the average per base sequence quality for the forward strand short reads, for the HP126 strain. The graph to the right displays the same statistic for the reverse strand._
 
