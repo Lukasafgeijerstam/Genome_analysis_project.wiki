@@ -20,18 +20,29 @@ Even though the beginning of the reads show low quality, the results don't sugge
 
 ## **2. Reads preprocessing**
 
-For trimming of the short reads, Trimmomatic was used with the following parameters: ILLUMINACLIP:TruSeq3-PE.fa:2:30:10, LEADING:3, TRAILING:20 SLIDINGWINDOW:4:20, MINLEN:150. 
+Both the short Illumina reads and the long Nanopore reads were trimmed to remove low quality bases and sequences. The total number of reads of each type for both bacterial strains are presented in table 1. 
 
-After trimming, the quality of the trimmed reads were checked using FastQC. The complete output files are found in 02-trimmed_reads, and some graphs from the files are shown below. As can be seen in figures 3 and 4, the per base sequence quality is higher for the trimmed reads, especially towards the end of the reads where Illumina reads generally have lower quality. The lower quality of the reverse reads is still apparent after trimming, altough low quality reads were trimmed in such a way that 
+|                                 | R7 Short Reads | R7 Long Reads | HP126 Short Reads | HP126 Long Reads |
+|---------------------------------|----------------|---------------|-------------------|------------------|
+| Nr of sequences before trimming | 1,433,028      | 318,490       | 1,183,170         | 235,425          |
+| Nr of sequences after trimming  | 1,097,800      | 318,916       | 934,838           | 235,670          |
+| Difference                      | 335,228        | **-426**      | 248,332           | **-245**         |
+
+**_Table 1._** _Number of sequencing reads before and after trimming for R7 and HP126 strains. The increase in long read counts after trimming is due to Porechop splitting reads that contain middle adapters (see further discussion below)._
+
+For trimming of the short reads, Trimmomatic was used with the following parameters: ILLUMINACLIP:TruSeq3-PE.fa:2:30:10, LEADING:3, TRAILING:20 SLIDINGWINDOW:4:20, MINLEN:150. After trimming, the quality of the trimmed reads were checked using FastQC. The complete output files are found in 02-trimmed_reads, and some graphs from the files are shown below. As can be seen in figures 3 and 4, the per base sequence quality is higher for the trimmed reads, especially towards the end of the reads where Illumina reads generally have lower quality. The lower quality of the reverse reads is still apparent after trimming, altough low quality reads and positions were trimmed to significantly improve the quality. This is especially true for the end of the sequences. Trimming of the R7 reads showed the same general trend in regards to post-trimming read quality. 
 
 <img width="500" alt="bild" src="https://github.com/user-attachments/assets/6b3e7b1d-7985-4128-9a78-12d2516d5865"> <img width="500" alt="bild" src="https://github.com/user-attachments/assets/f0c2e092-8ccf-4e67-9ed7-ff7a0dc869c7"> 
 
-**_Figure 3._** _The figure shows the per base sequence quality for the HP126 forward strand before and after trimming._
+**_Figure 3._** _The graphs shows the per base sequence quality for the HP126 forward strand, short reads, before and after trimming._
 
 <img width="500" alt="bild" src="https://github.com/user-attachments/assets/9a203386-c9be-4f1f-9866-2d4dd8e10ca1"> <img width="500" alt="bild" src="https://github.com/user-attachments/assets/e97bc918-8852-400c-84d5-b3d5e7ec219d"> 
 
+**_Figure 4._** _The graphs shows the per base sequence quality for the HP126 reverse strand, short reads, before and after trimming._
 
-Long reads were trimmed using Porechop with standard parameter settings. 
+Long reads were trimmed using Porechop with standard parameters (see https://github.com/rrwick/Porechop/blob/master/README.md).  Unlike Trimmomatic where the adapters are specified as input by the user, Porechop uses automatic adapter identification. These adapters can be found in the middle of reads and not only at the ends. If such middle adapter sequences are found, they are removed and the reads are split at the adapter. This most likely explains why the total number of reads increases after Porechop trimming. Figure 5 shows the per base sequence quality of the HP126 long reads before and after trimming - with R7 following the same trend. The main notable difference is that the low quality bases at the start of the reads are removed in the trimming.
+
+
 
 ## **3. Genome assembly**
 
