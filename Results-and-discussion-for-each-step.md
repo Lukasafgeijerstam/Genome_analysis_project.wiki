@@ -46,6 +46,10 @@ Long reads were trimmed using Porechop with standard parameters (see https://git
 
 **_Figure 5._** _The graphs shows the per base sequence quality for the HP126 long reads before and after trimming._
 
+Furthermore, the quality report of the untrimmed long reads showed a high degree of overrepresented sequences, with some constituting 2-5% of the reads. These seem to have been removed during trimming. 
+
+Another notable feature of the trimmed data is that the GC-content is kept at a very stable level (70-72%) for both short and long reads, before and after trimming. This is in line with previous studies suggesting a GC-content of 72-73% for _Streptomyces_ strains (https://www-nature-com.ezproxy.its.uu.se/articles/s41598-020-67153-9).
+
 ## **3. Genome assembly**
 
 The long Nanopore reads were assembled using Flye, with standard parameter settings for Nanopore reads. 
