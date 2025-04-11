@@ -6,7 +6,7 @@ FastQC has been run for both the short Illumina reads and the long Nanopore read
 
 <img width="500" alt="bild" src="https://github.com/user-attachments/assets/6b3e7b1d-7985-4128-9a78-12d2516d5865"> <img width="500" alt="bild" src="https://github.com/user-attachments/assets/25bd502a-9e07-48f4-8a6e-020543b93c42"> 
 
-**_Figure 1._** _The graph to the left shows the average per base sequence quality for the forward strand short reads, for the HP126 strain. The graph to the right displays the same statistic for the reverse strand._
+**_Figure 1._** _The first graph shows the average per base sequence quality for the forward strand short reads, for the HP126 strain. The second graph displays the same statistic for the reverse strand._
 
 As can be seen in figure 1, the quality of the forward strand is significantly better than of the reverse strand. The results for the R7 strain are very similar. Another notable feature of these graphs is that the quality decreases towards the end of the reads. Both of these behaviors are to be expected for Illumina reads, and does not suggest poor quality reads (https://www.ecseq.com/support/ngs/why-has-reverse-read-a-worse-quality-than-forward-read-in-Illumina-sequencing). These poor quality bases can be trimmed during preprocessing. 
 
@@ -22,8 +22,13 @@ Even though the beginning of the reads show low quality, the results don't sugge
 
 For trimming of the short reads, Trimmomatic was used with the following parameters: ILLUMINACLIP:TruSeq3-PE.fa:2:30:10, LEADING:3, TRAILING:20 SLIDINGWINDOW:4:20, MINLEN:150. 
 
-After trimming, the quality of the trimmed reads were checked using FastQC. These output files are found in 02-trimmed_reads. Some general trends from these are shown in the graphs below:
+After trimming, the quality of the trimmed reads were checked using FastQC. The complete output files are found in 02-trimmed_reads, and some graphs from the files are shown below. As can be seen in figures 3 and 4, the per base sequence quality is higher for the trimmed reads, especially towards the end of the reads where Illumina reads generally have lower quality. The lower quality of the reverse reads is still apparent after trimming, altough low quality reads were trimmed in such a way that 
 
+<img width="500" alt="bild" src="https://github.com/user-attachments/assets/6b3e7b1d-7985-4128-9a78-12d2516d5865"> <img width="500" alt="bild" src="https://github.com/user-attachments/assets/f0c2e092-8ccf-4e67-9ed7-ff7a0dc869c7"> 
+
+**_Figure 3._** _The figure shows the per base sequence quality for the HP126 forward strand before and after trimming._
+
+<img width="500" alt="bild" src="https://github.com/user-attachments/assets/9a203386-c9be-4f1f-9866-2d4dd8e10ca1"> <img width="500" alt="bild" src="https://github.com/user-attachments/assets/e97bc918-8852-400c-84d5-b3d5e7ec219d"> 
 
 
 Long reads were trimmed using Porechop with standard parameter settings. 
