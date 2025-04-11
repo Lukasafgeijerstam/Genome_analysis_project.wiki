@@ -42,7 +42,9 @@ For trimming of the short reads, Trimmomatic was used with the following paramet
 
 Long reads were trimmed using Porechop with standard parameters (see https://github.com/rrwick/Porechop/blob/master/README.md).  Unlike Trimmomatic where the adapters are specified as input by the user, Porechop uses automatic adapter identification. These adapters can be found in the middle of reads and not only at the ends. If such middle adapter sequences are found, they are removed and the reads are split at the adapter. This most likely explains why the total number of reads increases after Porechop trimming. Figure 5 shows the per base sequence quality of the HP126 long reads before and after trimming - with R7 following the same trend. The main notable difference is that the low quality bases at the start of the reads are removed in the trimming.
 
+<img width="500" alt="bild" src="https://github.com/user-attachments/assets/dbab377e-c4cb-4b86-9437-817c944c56fe"> <img width="500" alt="bild" src="https://github.com/user-attachments/assets/aa075440-6574-4591-8bde-b130e7f40bb8"> 
 
+**_Figure 5._** _The graphs shows the per base sequence quality for the HP126 long reads before and after trimming._
 
 ## **3. Genome assembly**
 
