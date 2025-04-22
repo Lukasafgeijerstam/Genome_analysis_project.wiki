@@ -67,7 +67,9 @@ After confirming that the Illumina reads were mapped correctly to the long read 
 
 _Table 3: quality metrics of polished assembly._
 
-_In conclusion, the quality of the assemblies was improved (?) using Pilon, and the final assembly quality is deemed good enough to use the assembly for annotation and further analyses._
+_In conclusion, the quality of the assemblies was improved using Pilon, and the final assembly quality is deemed good enough to use the assembly for annotation and further analyses._
+
+The most notable change after polishing is the dramatic reduction of indels - from over 5000 in both genomes to around 300 and 60, respectively. This suggests that sequencing errors from the Nanopore reads have been successfully handled with the Illumina read polishing. The number of mismatches also increased, albeit less significantlly, as well as the size of the largest contig. The coverage barely increased during polishing, meaning that the biggest effect likely is in correcting smaller indel error. Altogether, this indicates that the polishing improved the quality of both assemblies. 
 
 ## **4. Annotation**
 
