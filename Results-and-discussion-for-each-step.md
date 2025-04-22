@@ -52,13 +52,19 @@ Another notable feature of the trimmed data is that the GC-content is kept at a 
 
 ## **3. Genome assembly**
 
+### **Long read assembly**
 The long Nanopore reads were assembled using Flye, with standard parameter settings for Nanopore reads (what are these). Both the genome of the wild type R7 and the mutant HP126 were assembled, and the quality of the assemblies was evaluated using QUAST, comparing the assemblies to a provided reference genome (source?). Some of the key quality measures from the evaluations are presented in table 2 below, and the complete QUAST reports can be found in this repository. 
 
 _Table 2: quality results from both assemblies. Include nr of contigs, total length, L50/L75, genome coverage_
 
 _Conclusion: both assemblies are of good quality, especially R7. Later polishing will hopefully further improve the quality._
 
-To further improve the quality of the assemblies, the Illumina reads were used to polish the already created assemblies. Initially, the trimmed short reads (see previous section) were mapped against the assembled genome using BWA. After that, this read mapping was used to 
+### **Mapping short reads**
+To further improve the quality of the assemblies, the Illumina reads were used to polish the already created assemblies. Initially, the trimmed short reads (see previous section) were mapped against the assembled genome using BWA. The command bwa mem, recommended for reads longer than 70 bp, was used for mapping, with standard parameter settings (which?). This resulted in a very high quality mapping for the R7 wild type - 100% of reads were mapped, 99.94% were properly paired, and no duplicates occurred. 
+
+### **Polishing with short reads**
+After confirming that the Illumina reads were mapped correctly to the long read assembly, they were used to polish the assembly with Pilon. 
+
 
 ## **4. Annotation**
 
