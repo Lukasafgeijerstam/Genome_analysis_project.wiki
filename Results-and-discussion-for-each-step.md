@@ -73,7 +73,9 @@ The most notable change after polishing is the dramatic reduction of indels - fr
 
 ### **Extra analysis - identifying SNPs**
 
-To further analyze the differences between the mutant HP126 and the wildtype R7, SNPs between the two assemblies were identified using the MUMmer module show-snps. Before that could be done, the assemblies were aligned using nucmer (another MUMmer module). The assemblies were also compared using MUMmerplot. A total of 174 SNPs were found between the assemblies, ocurring over more or less the entire genome. The red dots in the graph represent misaligned regions, such as SNPs (see figure 6).  
+To further analyze the differences between the mutant HP126 and the wildtype R7, SNPs between the two assemblies were identified using the MUMmer module show-snps. Before that could be done, the assemblies were aligned using nucmer (another MUMmer module). The assemblies were also compared using MUMmerplot. A total of 174 SNPs were found between the assemblies, ocurring over more or less the entire genome. The red dots in the graph represent misaligned regions, such as SNPs (see figure 6). 
+
+The 174 SNPs can be compared to 184 SNPs found in the paper, meaning most of these have likely been identified in this project as well. 
 
 <img width="500" alt="bild" src="https://github.com/user-attachments/assets/7131e73c-71da-4175-862c-8b55172ef1b3">
 
@@ -81,7 +83,19 @@ _**Figure 6**: Shows the mutant HP126 assembled genome aligned to the R7 wildtyp
 
 ## **4. Annotation**
 
-The first annotation step was to run Prokka on both assembled genomes, to obtain both structural and functional annotations. 
+The first annotation step was to run Prokka on both assembled genomes, to obtain both structural and functional annotations. The total number of found CDSs, both in the original paper and in this analysis are shown in table 4.
+
+_**Table 4:** The table shows the number of CDSs/protein sequences found during annotation in both this project and the original paper, as well as the percentage of the genes in the original paper found in this project.  
+
+|                                            | R7     | HP126 | 
+|--------------------------------------------|--------|-------|
+| Nr of CDSs in this analysis                | 8406   | 7640  | 
+| Nr of protein sequences in original paper  | 8365   | 8247  | 
+| % correspondance                           | 100.49 | 92.6  | 
+
+Considering the HP126 assembly had a completeness of 91%, the lower number of CDSs is quite expected. The same holds true for R7, for which the completeness of this project's assembly was close to 100%. 
+
+Considering genes coding for functional RNA, 21 tRNA genes were found in both strands, while 94 and 90 rRNA genes were found in the R7 and HP126 genomes, respectively. Additionally, one tmRNA fgene was found in both genomes. 
 
 ## **5. Comparative genomics**
 
