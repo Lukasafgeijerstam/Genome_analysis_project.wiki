@@ -71,6 +71,10 @@ _In conclusion, the quality of the assemblies was improved using Pilon, and the 
 
 The most notable change after polishing is the dramatic reduction of indels - from over 5000 in both genomes to around 300 and 60, respectively. This suggests that sequencing errors from the Nanopore reads have been successfully handled with the Illumina read polishing. The number of mismatches also increased, albeit less significantlly, as well as the size of the largest contig. The coverage barely increased during polishing, meaning that the biggest effect likely is in correcting smaller indel error. Altogether, this indicates that the polishing improved the quality of both assemblies. 
 
+### **Extra analysis - identifying SNPs**
+
+To further analyze the differences between the mutant HP126 and the wildtype R7, SNPs between the two assemblies were identified using the MUMmer module show-snps. Before that could be done, the assemblies were aligned using nucmer (another MUMmer module). The assemblies were also compared using MUMmerplot. A total of ... SNPs were found between the assemblies, ocurring in ... parts of the genome. 
+
 ## **4. Annotation**
 
 ## **5. Comparative genomics**
