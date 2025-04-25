@@ -73,9 +73,15 @@ The most notable change after polishing is the dramatic reduction of indels - fr
 
 ### **Extra analysis - identifying SNPs**
 
-To further analyze the differences between the mutant HP126 and the wildtype R7, SNPs between the two assemblies were identified using the MUMmer module show-snps. Before that could be done, the assemblies were aligned using nucmer (another MUMmer module). The assemblies were also compared using MUMmerplot. A total of ... SNPs were found between the assemblies, ocurring in ... parts of the genome. 
+To further analyze the differences between the mutant HP126 and the wildtype R7, SNPs between the two assemblies were identified using the MUMmer module show-snps. Before that could be done, the assemblies were aligned using nucmer (another MUMmer module). The assemblies were also compared using MUMmerplot. A total of 174 SNPs were found between the assemblies, ocurring over more or less the entire genome. The red dots in the graph represent misaligned regions, such as SNPs (see figure 6). Interestingly, only one part of the genome seems to be conserved between the strains, towards the end of the assembly (blue line). This region also shows no SNPs or small indels, indicated by red dots. This might be the oxytetracyclin cluster discussed in the article, since the authors also noted that no mutation had occurred in this region. 
+
+<img width="500" alt="bild" src="https://github.com/user-attachments/assets/7131e73c-71da-4175-862c-8b55172ef1b3">
+
+_**Figure 6**: Shows the mutant HP126 assembled genome aligned to the R7 wildtype genome. The red lines indicate a longer deletion or insertion in one of the genomes, and the blue line a conserved sequence between the genomes. The red dots represent smaller differences, such as SNPs or small indels, and the blue dots high similarity regions._
 
 ## **4. Annotation**
+
+The first annotation step was to run Prokka on both assembled genomes, to obtain both structural and functional annotations. 
 
 ## **5. Comparative genomics**
 
