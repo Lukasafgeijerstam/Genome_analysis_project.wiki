@@ -83,19 +83,31 @@ _**Figure 6**: Shows the mutant HP126 assembled genome aligned to the R7 wildtyp
 
 ## **4. Annotation**
 
-The first annotation step was to run Prokka on both assembled genomes, to obtain both structural and functional annotations. The total number of found CDSs, both in the original paper and in this analysis are shown in table 4.
+### **Initial annotation using Prokka**
 
-_**Table 4:** The table shows the number of CDSs/protein sequences found during annotation in both this project and the original paper, as well as the percentage of the genes in the original paper found in this project.  
+The first annotation step was to run Prokka on both assembled genomes, to obtain both structural and functional annotations. The total number of found genes, both in the original paper and in this analysis are shown in table 4.
 
-|                                            | R7     | HP126 | 
-|--------------------------------------------|--------|-------|
-| Nr of CDSs in this analysis                | 8406   | 7640  | 
-| Nr of protein sequences in original paper  | 8365   | 8247  | 
-| % correspondance                           | 100.49 | 92.6  | 
+_**Table 4:** The table shows the number of genes/protein sequences found during annotation in both this project and the original paper, as well as the percentage of the genes in the original paper found in this project._ 
 
-Considering the HP126 assembly had a completeness of 91%, the lower number of CDSs is quite expected. The same holds true for R7, for which the completeness of this project's assembly was close to 100%. 
+|                                                          | R7     | HP126 | 
+|----------------------------------------------------------|--------|-------|
+| Nr of genes in this analysis                             | 8406   | 7640  | 
+| Nr of protein sequences in original paper                | 8365   | 8247  | 
+| N.o. genes in this analysis/n.o. genes in original paper | 100.49 | 92.6  | 
 
-Considering genes coding for functional RNA, 21 tRNA genes were found in both strands, while 94 and 90 rRNA genes were found in the R7 and HP126 genomes, respectively. Additionally, one tmRNA fgene was found in both genomes. 
+Considering the HP126 assembly had a completeness of 91%, the lower number of genes is quite expected. The same holds true for R7, for which the completeness of this project's assembly was close to 100%. The numbers in the last row in the above table suggest that the numbers of found genes correspond quite well to the coverage of the assemblies in this project. 
+
+Regarding genes coding for functional RNA, 21 tRNA genes were found in both strands, while 94 and 90 rRNA genes were found in the R7 and HP126 genomes, respectively. Additionally, one tmRNA gene was found in both genomes. 
+
+For the R7 wild-type, 55.3% of genes were classified as "hypothetical proteins" (4650 of 8406 genes), and for the HP126 mutant that ratio was 54.4% (4156 of 7640). This is in line with expectations for a de novo assembly of a non-model organism, and indicates no major problem with the initial annotation.
+
+### **Extra analysis - Prokka annotation using a reference genome**
+
+To further improve the annotation, Prokka was run again, this time with reference annotations provided by the original paper (reference). By doing this, genes in the assemblies may be annotated better, and the amount of genes marked as "hypothetical proteins" will hopefully be lower. As it were, the wild-type R7 showed a decrease of "hypothetical protiens" to 33.0% (a total of 2778), and the HP126 mutant to
+
+### **Extra analysis - annotating the genome using eggNOGmapper**
+
+
 
 ## **5. Comparative genomics**
 
