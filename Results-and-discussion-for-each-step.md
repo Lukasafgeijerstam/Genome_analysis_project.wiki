@@ -103,7 +103,7 @@ For the R7 wild-type, 55.3% of genes were classified as "hypothetical proteins" 
 
 ### **Extra analysis - Prokka annotation using a reference genome**
 
-To further improve the annotation, Prokka was run again, this time with reference annotations provided by the original paper (reference). By doing this, genes in the assemblies may be annotated better, and the amount of genes marked as "hypothetical proteins" will hopefully be lower. As it were, the wild-type R7 showed a decrease of "hypothetical protiens" to 33.0% (a total of 2778), and the HP126 mutant to
+To further improve the annotation, Prokka was run again, this time with reference annotations provided by the original paper (reference). By doing this, genes in the assemblies may be annotated better, and the amount of genes marked as "hypothetical proteins" will hopefully be lower. As it were, the wild-type R7 showed a decrease of "hypothetical protiens" to 33.0% (a total of 2778), and the HP126 mutant to 32.4% (2473 genes in total). This means that using a reference-guided annotation significantly increased the quality compared to the initial annotation.
 
 ### **Extra analysis - annotating the genome using eggNOGmapper**
 
