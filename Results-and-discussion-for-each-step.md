@@ -107,7 +107,7 @@ To further improve the annotation, Prokka was run again, this time with referenc
 
 ### **Extra analysis - annotating the genome using eggNOGmapper**
 
-
+The final step in the annotation part of this project was to run eggNOGmapper on both genomes. The .faa protein files from the previous Prokka run (with reference genome) were used directly, with the input option --itype proteins in eggNOGmapper, to reduce running time. This was possible due to the high quality of these annotations. The results from eggNOGmapper are fundamentally different than from Prokka, since the softwares use different annotation algorithms. An overview of the results is given below. 
 
 ## **5. Comparative genomics**
 
