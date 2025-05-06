@@ -111,6 +111,18 @@ The final step in the annotation part of this project was to run eggNOGmapper on
 
 ## **5. Comparative genomics**
 
+To compare the genomes between the R7 wildtype and the HP126 mutant, BLAST was run on the genomes. First, a manual database was created using the R7 genome:
+
+`makeblastdb -in $R7_genome -dbtype nucl -out R7_db`
+
+The HP126 genome was then compared to this database using the command blastn:
+
+`blastn -query $HP126_genome -db R7_db -out HP126_vs_R7.blastn`
+
+The output of this command is a blastn file listing all full alignments between the genomes. To facilitate visualization and analysis of the output, the flag -outfmt 6 was used to generate a condensed tabular version of the results. After filtering hits with %id >=99%, longer than 100bp, E-value <= 1e-10 and bitscore >=100, a total of 48 hits remained. Unfiltered, 2167 hits were found. 
+
+A few very long hits could be of particular interest: three hits longer than 1 million base pairs, all with >99.99 %identity. These indicate extremely conserved regions, that have not changed at all between the wild type and the mutant. _see where the conserved regions are? identify SNPs?_
+
 # Transcriptomic analysis
 
 ## **1. Reads quality control**
