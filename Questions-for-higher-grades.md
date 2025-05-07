@@ -114,10 +114,6 @@ Given the above discussion, the HP126 assembly in this project is worse than the
 
 34. *Do you need a normalization step? What would you normalize against? Does DESeq do it?*
 
-
-***
-
-
 ## **Grade 5**
 
 ### **Reads quality control**
