@@ -26,29 +26,41 @@ Additionally, per sequence or per base N-content (unknown base) and sequence len
 
 ### **Genome and Metagenome Assembly**
 
-4. *What does it mean to assemble genomic reads and what should the output be?* 
-
-Assembling genomic reads means putting together reads from a genome, either short or long reads, to create an entire genome assembly. Ideally, if we work with whole genome sequencing, we want the output to be the entire genome. The 
-
-5. *What information can you get from the plots and reports given by the assembler (if you get any)?* 
-
-6. *What intermediate steps generate informative output about the assembly?* 
-
-7. *How many contigs do you expect? How many do you obtain?* 
+For both genomes, the ideal case is that two contigs are expected - one larger for the linear chromosome, and one smaller for the plasmid. In the R7 assembly, this is what is produced. For the HP126 assembly, however, we obtain four contigs, potentially indicating that the quality of the reads is lower, or that there are more unsolvable repeats. 
 
 8. *What are “contigs”, “unitigs” and “scaffolds”?* 
 
+_Contigs_ are continuous sets of overlapping reads produced by the assembler. They are maximal in the sense that there are no overlapping reads that can be added to the contig to make it longer. A _unitig_ is an assembly of reads for which there exists no competing combination of overlaps - it can be seen as the parts of an assembly graph without any branches. Thus, it is normally a correctly assembled part of a contig. 
+
+The maximum set of all contigs that can be joined together in an assembly is called a _scaffold_. 
+
 9. *Do you expect the same result between different assemblers, for the same data?* 
+
+Since different assemblers use different algorithms, no two unique assemblers are expected to yield the same result for the same data. The differences can however be very small, especially for small genomes and high quality reads. 
 
 10. *What does it mean that coverage of a genome is 98% at depth of 40X?* 
 
+98% coverage at 40x depth means that 98% of the positions in the reference genome have been covered in the assembly, with each position being sequenced on average 40 times.  
+
 11. *Would you expect to see other letters than A, T, G, C in the DNA sequence of an assembly? If so, what would they mean?* 
+
+A, T, G and C are the only letters that represent known nucleotides. If there is a conflict between reads at some position in the assembly, it could be resolved by majority vote, or by representing it as 'N' (=unknown nucleotide), or by a letter according to the [IUPAC nucleotide codes](https://resources.qiagenbioinformatics.com/manuals/clcgenomicsworkbench/650/index.php?manual=IUPAC_codes_nucleotides.html#sec:nucleotidecodes), representing what nucleotides there is a conflict between. Flye resolves conflicts by majority vote, and we would thus only expect the standard DNA nucleotide letters.
 
 ### **Assembly evaluation**
 
 12. *What are the measures that we can use to summarize the quality of an assembly? Name and explain at least three.* 
 
+N50: the length of the contig used to reach the 50% mark of the total assembly length, when sorting contigs in descending length order.
+
+L50: the number of contigs used to reach that same 50% mark.
+
+Genome fraction: the fraction of the reference genome covered by the assembly.
+
+A good assembly typically has a high N50 (ideally =length of the entire assembly, meaning we only have one contig), low L50 (ideally =1), and a genome fraction close to 100%.
+
 13. *How does your assembly compare with the reference assembly? What could have caused the differences?* 
+
+As explained in "Results and Discussion for each step" in this wiki, the assembly was carried out in two steps. An initial assembly was created using the long reads from Nanopore, and this assembly was later polished with Illumina short reads. 
 
 14. *Do you think your assembly is better/worse than the public one?*
 
