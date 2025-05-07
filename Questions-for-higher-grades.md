@@ -62,7 +62,13 @@ A good assembly typically has a high N50 (ideally =length of the entire assembly
 
 As explained in "Results and Discussion for each step" in this wiki, the assembly was carried out in two steps. An initial assembly was created using the long reads from Nanopore, and this assembly was later polished with Illumina short reads. 
 
+For R7, the coverage of both the un-polished and polished genome was 99.9%, meaning essentially every part of the reference assembly was covered. Both the reference and this assembly has two contigs, and they have very similar GC-content. One big difference is the number of indels - over 5000 indels exist in the unpolished assembly. This is likely due to the relatively low accuracy of Nanopore reads, since the number of indels is dramatically reduced to 60 after polishing with short reads. The reference assembly was created using the same method, and so the main difference between the two assemblies was removed by the polishing.
+
+The HP126 assembly differs more from the reference, mainly with respect to the number of contigs. This reference also has two contigs, while the assembly in this project has four. This indicates a lower quality assembly, which is further strengthened by the lower genome fraction (~91%). Similarly to the wild-type assembly, the indel count was significantlly lowered by the polishing step, meaning that the main difference between the reference and this assembly is the number of contigs, which subsequently affects metrics such as N50 and L50. One explanation for this difference might be more unresolved repeats in this assembly. Since this project uses the same read data as the original paper, there must have been some differences in the parameters used in the assemblers (Flye and Pilon), with the reference for example not requiring as long overlaps during the assembly or using more mapped reads for polishing.
+
 14. *Do you think your assembly is better/worse than the public one?*
+
+Given the above discussion, the HP126 assembly in this project is worse than the public one. The same is most likely true for the R7 assembly as well, although the difference is smaller.
 
 ### **Annotation**
 
