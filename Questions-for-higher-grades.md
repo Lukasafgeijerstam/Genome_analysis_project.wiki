@@ -4,7 +4,7 @@ This github contains the code and associated information for the course project 
 
 ## **Questions for higher grades**
 
-**Grade 4**
+## **Grade 4**
 
 ### **Reads quality control**
 
@@ -114,7 +114,11 @@ Given the above discussion, the HP126 assembly in this project is worse than the
 
 34. *Do you need a normalization step? What would you normalize against? Does DESeq do it?*
 
-**Grade 5**
+
+***
+
+
+## **Grade 5**
 
 ### **Reads quality control**
 
