@@ -74,17 +74,29 @@ Given the above discussion, the HP126 assembly in this project is worse than the
 
 18. *What is the difference between structural and functional annotation?* 
 
+While structural annotation refers to finding different genetic elements, such as coding regions, promotors, regulatory regions etc., functional annotation is the process of assigning function to these elements. 
+
 19. *What types of features are detected by the software? Would you trust the prediction of some features over others and why?* 
+
+The software Prokka does both structural and functional annotation of prokaryotic genomes, and in the latter part detects both protein coding genes and genes encoding functional RNA. Since it compares the genome to other known annotations, the more conserved regions are likely more reliably annotated - for example the functional RNA encoding genes. 
 
 20. *Why is it more difficult to do the functional annotation in eukaryotic genomes?* 
 
+The main reason for the increased difficulty is alternative splicing - simply finding a CDS is not enough to predict which protein it encodes. The mRNA might be spliced in different ways, leading to different protein products. Eukaryotes also have other post-transcriptional modifications of mRNA not found in prokaryotes.
+
 21. *How can you evaluate the quality of the obtained functional annotation?*
+
+One metric that can be used to evaluate the quality is the number of annotated genes - if it is significantly lower than a reference annotation, or an annotation from a closely related species, this indicates lower quality. If many genes are annotated as "hypothetical protein", it might be an indication of poor annotation quality. The "hypothetical proteins" could however be newly found, or a consequence of working with an organism that has not been previously well studied, meaning there are not a lot of reference annotations of similar proteins. 
 
 ### **Homology search**
 
 22. *What available variants of Blast+ are out there and what type of query/database do they use?* 
 
+BLASTN is used for matching nucleotide sequences against a nucleotide database, BLASTP matches protein queries against a protein database, BLASTX uses a translated nucleotide query to search protein databases, TBLASTN matches a protein query against a translated nucleotide database and TBLASTX matches translated nucleotide queries to a translated nucleotide database.
+
 23. *How relevant is the output format that you choose?*
+
+The output format dictates how the BLAST matches will be shown - for example, the standard output --outfmt 0 outputs the entire sequences of all matches, together with quality measures such as E-value and bitscore, while the --outfmt 6 gives a more compressed tabular output with information about each match. Thus, depending on how the results should be used further, different output formats should be chosen.
 
 ### **Phylogenetic placement**
 
@@ -93,6 +105,8 @@ Given the above discussion, the HP126 assembly in this project is worse than the
 ### **Mapping**
 
 25. *What are SAM files and what information can we find in them? How are BAM files different from SAM files and why do we always want to have BAM instead of SAM files?* 
+
+SAM files 
 
 26. *What percentage of your reads map back to your contigs? Why do you think that is?* 
 
