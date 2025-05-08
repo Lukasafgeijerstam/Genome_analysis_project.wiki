@@ -123,6 +123,8 @@ The output of this command is a blastn file listing all full alignments between 
 
 A few very long hits could be of particular interest: three hits longer than 1 million base pairs, all with >99.99 %identity. These indicate extremely conserved regions, that have not changed at all between the wild type and the mutant. _see where the conserved regions are? identify SNPs?_
 
+To visualize the two genomes, the Artemis Comparison Tool (ACT) was run. 
+
 # Transcriptomic analysis
 
 ## **1. Reads quality control**
