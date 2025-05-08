@@ -123,7 +123,7 @@ The output of this command is a blastn file listing all full alignments between 
 
 A few very long hits could be of particular interest: three hits longer than 1 million base pairs, all with >99.99 %identity. These indicate extremely conserved regions, that have not changed at all between the wild type and the mutant. _see where the conserved regions are? identify SNPs?_
 
-To visualize the two genomes, the Artemis Comparison Tool (ACT) was run using the two genomes and the BLASTN output.  
+To visualize the two genomes, the Artemis Comparison Tool (ACT) was run using the two genomes and the BLASTN output. The ACT main comparison figure is shown in figure 7. It shows one major translocation between the wildtype and the mutant, which is visible as an inversion of a region close to the 3' end of the wildtype chromosome to close to the 5' end of the mutant (the larger blue field in the figure). All of the larger matches, including both the blue (inversions) and red (
 
 # Transcriptomic analysis
 
