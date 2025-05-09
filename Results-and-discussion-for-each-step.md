@@ -135,6 +135,14 @@ There are a few regions in the wildtype genome that don't have a match in the mu
 
 ## **1. Reads quality control**
 
+Before starting the transcriptomic analysis, the quality of the RNA reads was checked using FastQC. There are three reads per genome (R7 and HP126), and every read has both a reverse and forward strand. Hence, a total of 2x3x2=12 reads were quality controlled. The reads were between 25 and 75 bp, and the per base sequence quality was quite good compared to the short DNA reads. As for the DNA reads, the forward strands have a higher quality than reverse strands. Below (figures 8 and 9) is a representation of the per base sequence quality from the forward strands from one of the HP126 reads, and a reverse strand from one of the R7 reads.
+
+Figure 8. HP126 forward strand.
+
+Figure 9. R7 backward strand.
+
+One notable feature of the RNA reads is overrepresented sequences, with some sequences occurring in over 2% of samples for many of the reads. Hopefully, this will be adjusted in the trimming step, together with a slight quality improvement of poor base qualities. The latter is probably not as crucial as for the DNA reads, since the general quality is higher, but it is still probably beneficial for further analyses. 
+
 ## **2. Reads preprocessing**
 
 ## **3. RNA mapping**
