@@ -123,7 +123,11 @@ The output of this command is a blastn file listing all full alignments between 
 
 A few very long hits could be of particular interest: three hits longer than 1 million base pairs, all with >99.99 %identity. These indicate extremely conserved regions, that have not changed at all between the wild type and the mutant. _see where the conserved regions are? identify SNPs?_
 
-To visualize the two genomes, the Artemis Comparison Tool (ACT) was run using the two genomes and the BLASTN output. The ACT main comparison figure is shown in figure 7. It shows one major translocation between the wildtype and the mutant, which is visible as an inversion of a region close to the 3' end of the wildtype chromosome to close to the 5' end of the mutant (the larger blue field in the figure). All of the larger matches, including both the blue (inversions) and red (
+To visualize the two genomes, the Artemis Comparison Tool (ACT) was run using the two genomes and the BLASTN output. The ACT main comparison figure is shown in figure 7. It shows one major translocation between the wildtype and the mutant, which is visible as an inversion of a region close to the 3' end of the wildtype chromosome to close to the 5' end of the mutant (the larger blue field in the figure). All of the larger matches, including both the blue (reverse matches) and red (forward matches) fields have 99% identity. 
+
+<img width="1000" alt="bild" src="https://github.com/user-attachments/assets/7131e73c-71da-4175-862c-8b55172ef1b3">
+
+There are a few regions in the wildtype genome that don't have a match in the mutant, the longest one being 172kbp, from positions ~874k to ~1046k. These might be due to poor assembly quality, but could also indicate real differences that might contribute to the hyperproducing properties of the mutant. It is also worth noting that only the first (and largest) contig of each assembly map to each other. For R7, this is expected since the second contig likely represents the plasmid, while HP126 have larger unmapped regions in its three smaller contigs, likely explained by poor assembly quality. The completeness of the HP126 assembly was "only" 91%, and these smaller contigs not being able to map to a reference (either the HP126 ref. genome or the wildtype in this BLAST search) might constitute some of that differnce. OBS: kolla vad de kom fram till i artikeln.
 
 # Transcriptomic analysis
 
