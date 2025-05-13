@@ -141,9 +141,29 @@ Figure 8. HP126 forward strand.
 
 Figure 9. R7 backward strand.
 
-One notable feature of the RNA reads is overrepresented sequences, with some sequences occurring in over 2% of samples for many of the reads. Hopefully, this will be adjusted in the trimming step, together with a slight quality improvement of poor base qualities. The latter is probably not as crucial as for the DNA reads, since the general quality is higher, but it is still probably beneficial for further analyses. 
+One notable feature of the RNA reads is overrepresented sequences, with some sequences occurring in over 2% of samples for many of the reads. Removing poor quality bases is probably not as crucial as for the DNA reads, since the general quality is higher, but it is still probably beneficial for further analyses. Overrepresented sequences are expected to some degree in RNA-seq. since some genes will be expressed more than others, but some overrepresentation might be due to PCR errors.
 
 ## **2. Reads preprocessing**
+
+Trimmomatic was run on the RNA reads with the following parameters:
+
+`ILLUMINACLIP:"$adapters":2:30:10 LEADING:6 TRAILING:5 SLIDINGWINDOW:4:20 MINLEN:25`
+
+For further explanation of these parameters, see "Questions for higher grades".
+
+Nr of reads before and after trimming: 
+
+The mean quality score was slighlty improved after trimming, from a bit under 35 on average to a bit over 35. More notably, all reads have a more even high quality after trimming. Another intresting feature See figure 10.
+
+Figure 10. Average quality scores before and after trimming (MultiQC). 
+
+The number of overrepresented sequences is more or less the same after trimming, which is to be expected. Trimmomatic doesn't target or remove overrepresented sequences, and the overrepresentation might be a sign of overexpression worth noting in the transcriptomic analysis. 
+
+All reads "fail" FastQC with regards to per base sequence content both before and after trimming, which might suggest this not being such a big issue for these reads. The per base sequence content is much more variable in the RNA reads compared to the DNA reads. In the 5' ends of the reads, there is a bias towards certain nucleotides, visible for example in figure 11 (per base sequence content from the forward strand of ...). This is likely due to a bias in the priming step of library preparation, and suggests no major issue for downstream analyses (mapping etc.) (https://sequencing.qcfail.com/articles/positional-sequence-bias-in-random-primed-libraries/).
+
+Figure 11. Per base sequence quality from one read, fastQC.
+
+Altogheter, the quality of the trimmed RNA reads is deemed good enough to be used for further analyses.
 
 ## **3. RNA mapping**
 
