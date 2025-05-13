@@ -134,11 +134,19 @@ SAM files
 
 1. *How is the quality of your data?*
 
-With regards to the short read DNA raw data from Illumina sequencing, quality is generally quite good. The forward strand shows higher Q scores than the backward strand, both for the R7 (WT) and HP126 (mutant) strain. This is especially visible 
+With regards to the short read DNA raw data from Illumina sequencing, quality is generally quite good. The forward strand shows higher Q scores than the backward strand, both for the R7 (WT) and HP126 (mutant) strain. This is especially visible towards the end of the reads, where the Phred score drops to an average of slightly below 30 for forward strands, and around 12 for reverse strands (see figure 1 in "Results and discussion for each step). This is expected behavior for Illumina reads, and suggests no unusual bad quality.
+
+Other quality metrics to look out for is the distribution of different nucleotides in the reads - this should be relatively stable. In this case, especially for the reverse strands, this is not the case towards the ends of the reads, and "per base sequence content" is naturally flagged as yellow in FastQC. This further highlights the importance of adapter trimming.
+
+The long reads have a much lower average Phred score across the entire reads, which is to be expected considering the lower accuracy of Nanopore compared to Illumina. Especially the beginning of the reads show low quality (see "Results and Discussion"). The long reads also show many duplicated and overrepresented sequences, as well as a very varying nucleotide content in the beginning of reads. This means that trimming and preprocessing of long reads is very important as well.  
 
 2. *How important is read preprocessing for downstream analyses and why?* 
 
+It is very important, especially if the reads show poor quality before preprocessing. Inaccurately called bases may lead to incorrect assemblies and/or mapping, which significantly lowers the quality of further analyses. Even more important however is removing adapters from the reads, since they are not biologically relevant sequences. Were these to be interpreted and analyzed as such, results and conclusions would be wrong and unreliable.
+
 3. *What can generate the “fails” in FastQC that you observe in your data? Can these cause any problems during subsequent analyses?*
+
+One major reason for "fails" or metrics flagged red in FastQC is adapters being parts of reads. This affects per base sequence quality as well as sequence content. Without proper adapter trimming, this will lead to incorrect assemblies and significantly harm the possibilities of subsequent analyses. Another problem, especially for long reads, is overrepresented sequences. A high occurrence of some sequences might be a cause of technical artefacts rather than actual biological significance, and it can for example lead to the sequence being too present in the assembly. 
 
 ### **Reads preprocessing**
 
