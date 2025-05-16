@@ -181,9 +181,17 @@ As can be seen above, the DNA assembly was indexed prior to mapping, and the res
 
 The BAM files were later merged into one large file for each subspecies. 
 
- 
-
 ## **4. Read counting**
+
+For read counting, both the BAM files from mapping and the previously created annotation files for both subspecies were needed. Read counting was performed using featureCounts, with the following command (example shown for R7):
+
+`featureCounts -p -s 2 -a R7_annotations.gtf -o R7_read_counts.txt R7_paired_merged.bam`
+
+Where -p indicates that we work with paired-end reads, -s 2 means the reads are specifically reverse-stranded, and -a and -o specify annotation and output files. (why is -s 2 important?) To know what -s-parameter to use, the script infer_experiment.py from rseqc was used (R7 is again used as the example):
+
+`infer_experiment.py -r "$R7_annotation_file" -i "$R7_bam_file"`
+
+With the annotation file being in .bed-format (reformatted from .gff annotation file using BEDOPS) and the BAM-file the output from read mapping. Running this script indicated that the libraries both for R7 and HP126 were strand-specific, reverse stranded, hence -s 2 was used in featureCounts. To properly run featureCounts, the annotation files from Prokka in .gff format were reformatted to .gtf, using gffread. Notably, the reference-guided annotations were used for both subspecies, since these are deemed to be of higher quality than the "original" annotations produced in this project.
 
 ## **5. Differential expression analysis**
 
