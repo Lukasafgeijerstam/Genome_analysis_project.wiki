@@ -106,13 +106,27 @@ The output format dictates how the BLAST matches will be shown - for example, th
 
 25. *What are SAM files and what information can we find in them? How are BAM files different from SAM files and why do we always want to have BAM instead of SAM files?* 
 
-SAM files 
+SAM files are text based representations of reads aligned to a reference, where each tab separated entry has information about the alignments. The information includes for example the positions of the reads, the mapping quality, and the alignment represented as a CIGAR string (a special string format for an aligned read, specifying number of matches, deletions etc.). A BAM file is a binary representation of a SAM file, and it is significantlly smaller than a SAM file. Hence, we want to convert SAM files to BAM files to work with them. 
 
 26. *What percentage of your reads map back to your contigs? Why do you think that is?* 
 
+For both the R7 and HP126 reads, around 99.5% of reads mapped back to the assembled contigs. This is essentially all reads, meaning that both the RNA read data and the produced assemblies are of very good quality. Most likely, no major problems exist with the sequencing quality or assembly. 
+
 27. *What do you interpret from your read coverage differences across the genome?* 
 
+To quickly assess the coverage depth across the genomes, the coverage depth was retrieved using:
+
+`samtools depth $alignment_file`
+
+This generates a tab separated file with the positions and coverage of all mapped reads. This was plotted using matplotlib, to generate the following graph (showing only R7 for reference):
+
+READ COVERAGE R7 GRAPH
+
+A few positions in the genome are expressed at much higher rates than others - these are likely to be rRNA genes, since they are expressed to the highest degree. Around 80-90% of all bacterial RNA by amount is rRNA. Other positions have notable bigger depth, owing to the different expression of different parts of the genome. To properly assess the statistical significance of the expression profiles, and to see the differences between the expression of R7 and HP126, proper DE analysis is needed. 
+
 28. *Do you see big differences between replicates?*
+
+In terms of percentage of reads mapping back to the reference, the replicates show very similar numbers. 
 
 ### **Read counting**
 
