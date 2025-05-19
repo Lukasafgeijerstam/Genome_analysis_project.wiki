@@ -169,11 +169,9 @@ Altogheter, the quality of the trimmed RNA reads is deemed good enough to be use
 
 The trimmed paired-end RNA reads were mapped to the assembled genomes, both for R7 and HP126, using the BWA aligner. Each read pair was mapped separetely, since the command "bwa mem" only allows paired-end mapping for a single pair of reads at a time (https://github.com/lh3/bwa/blob/master/README.md). Since each bacterial strain has three paired-end reads, a total of six mapping runs were carried out. See code below for mapping of one pair. 
 
-`# Index the R7 genome
-bwa index "${assembly_dir}72/assembly.fasta"
+`bwa index "${assembly_dir}72/assembly.fasta"`
 
-# For sample 62
-bwa mem -t 8 "${assembly_dir}72/assembly.fasta" \
+`bwa mem -t 8 "${assembly_dir}72/assembly.fasta" \
 "${reads_dir}62_1.fq.gz" "${reads_dir}62_2.fq.gz" \
 | samtools view -b - | samtools sort -o "${output_dir}/62_sorted.bam"`
 
