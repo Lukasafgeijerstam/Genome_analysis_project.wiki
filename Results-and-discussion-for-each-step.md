@@ -185,15 +185,36 @@ The BAM files were later merged into one large file for each subspecies.
 
 For read counting, both the BAM files from mapping and the previously created annotation files for both subspecies were needed. Read counting was performed using featureCounts, with the following command (example shown for R7):
 
-`featureCounts -p -s 2 -g transcript_id -a R7_annotations.gtf -o R7_read_counts.txt R7_paired_merged.bam`
+`featureCounts -T 8 -p -s 2 \
+-a R7_annotation.gtf \
+-o R7_counts.txt \
+-g gene_id \
+-t transcript \
+"$R7_bam_file"`
 
-Where -p indicates that we work with paired-end reads, -s 2 means the reads are specifically reverse-stranded, -g transcript_id specifies what attribute to look for in the annotations file (gene_id is standard, and transcript_id is used in the .gtf files), and -a and -o specify annotation and output files. (why is -s 2 important?) To know what -s-parameter to use, the script infer_experiment.py from rseqc was used (R7 is again used as the example):
+With parameters being:
+
+`-T 8`: 8 threads was used for computation
+
+`-p`: specifying paried-end reads
+
+`-s 2`: used for strand-specific reverse stranded reads
+
+`-a and -o`: input annotation and output file
+
+`-g gene_id and -t transcript`: specifies what data to target in the annotation file
+
+To know what -s-parameter to use, the script infer_experiment.py from rseqc was used (R7 is again used as the example):
 
 `infer_experiment.py -r "$R7_annotation_file" -i "$R7_bam_file"`
 
 With the annotation file being in .bed-format (reformatted from .gff annotation file using BEDOPS) and the BAM-file the output from read mapping. Running this script indicated that the libraries both for R7 and HP126 were strand-specific, reverse stranded, hence -s 2 was used in featureCounts. To properly run featureCounts, the annotation files from Prokka in .gff format were reformatted to .gtf, using gffread. Notably, the annotations produced without a reference genome were used for both subspecies, since it has to be the same assembly used for RNA read mapping. 
 
+The output of the read counting was one count table in .txt-format for each subspecies. These were then used for differential expression analysis, to evaluate and analyze differences in gene expression between R7 and HP126. 
+
 ## **5. Differential expression analysis**
+
+
 
 # References
 https://www.ecseq.com/support/ngs/why-has-reverse-read-a-worse-quality-than-forward-read-in-Illumina-sequencing
