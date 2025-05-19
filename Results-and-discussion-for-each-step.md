@@ -208,7 +208,7 @@ To know what -s-parameter to use, the script infer_experiment.py from rseqc was 
 
 With the annotation file being in .bed-format (reformatted from .gff annotation file using BEDOPS) and the BAM-file the output from read mapping. Running this script indicated that the libraries both for R7 and HP126 were strand-specific, reverse stranded, hence -s 2 was used in featureCounts. To properly run featureCounts, the annotation files from Prokka in .gff format were reformatted to .gtf, using gffread. Notably, the annotations produced without a reference genome were used for both subspecies, since it has to be the same assembly used for RNA read mapping. 
 
-The output of the read counting was one count table in .txt-format for each subspecies. These were then used for differential expression analysis, to evaluate and analyze differences in gene expression between R7 and HP126. 
+For R7, 91.0% (49.7*10e6 out of 54.7*10e6) of alignments were successfully assigned, meaning 91% of the mapped RNA reads were matched with an annotation. The same number for HP126 was 92.3% (52.3*10e6 of 56.7*10e6). This indicates a high quality annotation and correct RNA mapping. The main output of featureCounts was one count table in .txt-format for each subspecies. These were then used for differential expression analysis, to evaluate and analyze differences in gene expression between R7 and HP126. 
 
 ## **5. Differential expression analysis**
 
