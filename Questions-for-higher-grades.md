@@ -126,7 +126,9 @@ A few positions in the genome are expressed at much higher rates than others - t
 
 28. *Do you see big differences between replicates?*
 
-In terms of percentage of reads mapping back to the reference, the replicates show very similar numbers. 
+In terms of percentage of reads mapping back to the reference, the replicates show very similar numbers. `samtools stats` was run to further examine differences between the replicates. Results for the HP126 replicates show that the total number of sequences in each replicate differs between 17 and 20 million, which in turn affects absolute numbers such as nr of bases paired, nr of mismatches etc. Total size-independent and quality related variables such as error rate (n.o. mismatches/bases mapped) and average fragment length is very similar between the replicates. 
+
+Similar results were found for the R7 replicates.
 
 ### **Read counting**
 
