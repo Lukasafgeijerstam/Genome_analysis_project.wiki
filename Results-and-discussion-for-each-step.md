@@ -167,7 +167,7 @@ Altogheter, the quality of the trimmed RNA reads is deemed good enough to be use
 
 ## **3. RNA mapping**
 
-The trimmed paired-end RNA reads were mapped to the assembled genomes, both for R7 and HP126, using the BWA aligner. Each read pair was mapped separetely, since the command "bwa mem" only allows paired-end mapping for a single pair of reads at a time (https://github.com/lh3/bwa/blob/master/README.md). Since each bacterial strain has three paired-end reads, a total of six mapping runs were carried out. See code below for mapping of one pair. 
+The trimmed paired-end RNA reads for both subspecies were mapped to the R7 assembly, using the BWA aligner. Each read pair was mapped separetely, since the command "bwa mem" only allows paired-end mapping for a single pair of reads at a time (https://github.com/lh3/bwa/blob/master/README.md). Since each bacterial strain has three paired-end reads, a total of six mapping runs were carried out. See code below for mapping of one pair. 
 
 `bwa index "${assembly_dir}72/assembly.fasta"`
 
@@ -177,11 +177,11 @@ The trimmed paired-end RNA reads were mapped to the assembled genomes, both for 
 
 As can be seen above, the DNA assembly was indexed prior to mapping, and the resulting SAM file was piped to a sorted BAM file, to reduce the need of very large storage and to allow for downstream analyses. Similar to when mapping short DNA reads to the long read assembly, the command "bwa mem" was used.
 
-The BAM files were later merged into one large file for each subspecies. 
+By mapping all RNA reads to the R7 assembly, the expression data from both subspecies can be compared both for counting reads and DE analysis.
 
 ## **4. Read counting**
 
-For read counting, both the BAM files from mapping and the previously created annotation files for both subspecies were needed. Read counting was performed using featureCounts, with the following command (example shown for R7):
+For read counting, both the BAM files from mapping and the previously created annotation files for R7 were needed. Read counting was performed using featureCounts, with the following command (example shown for one of the replicates for R7):
 
 `featureCounts -T 8 -p -s 2 \
     -a "$R7_annotation_file" \
@@ -202,11 +202,11 @@ With parameters being:
 
 `-g gene_id and -t transcript`: specifies what data to target in the annotation file
 
-To know what -s-parameter to use, the script infer_experiment.py from rseqc was used (R7 is again used as the example):
+To know what -s-parameter to use, the script infer_experiment.py from rseqc was used:
 
 `infer_experiment.py -r "$R7_annotation_file" -i "$R7_bam_file"`
 
-With the annotation file being in .bed-format (reformatted from .gff annotation file using BEDOPS) and the BAM-file the output from read mapping. Running this script indicated that the libraries both for R7 and HP126 were strand-specific, reverse stranded, hence -s 2 was used in featureCounts. To properly run featureCounts, the annotation files from Prokka in .gff format were reformatted to .gtf, using gffread. Notably, the annotations produced without a reference genome were used for both subspecies, since it has to be the same assembly used for RNA read mapping. 
+With the annotation file used above being in .bed-format (reformatted from .gff annotation file using BEDOPS) and the BAM-file a merged version of the output from read mapping. Running this script indicated that the library both for R7 wass strand-specific, reverse stranded, hence -s 2 was used in featureCounts. To properly run featureCounts, the annotation file from Prokka in .gff format were reformatted to .gtf, using gffread. Notably, the R7 annotation file produced without a reference genome were used for both subspecies, since it has to be the same assembly used for RNA read mapping. 
 
 All six mapped RNA read files (three replicates from each subspecies) had a rate of successfully assigned alignments between 89 and 94%. This means that around 90% of mapped RNA reads were associated with an annotated transcript. This indicates a high quality annotation and correct RNA mapping. The main output of featureCounts was one count table in .txt-format for each subspecies. These were then used for differential expression analysis, to evaluate and analyze differences in gene expression between R7 and HP126. 
 
