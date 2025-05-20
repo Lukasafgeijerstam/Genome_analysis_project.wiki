@@ -212,7 +212,13 @@ All six mapped RNA read files (three replicates from each subspecies) had a rate
 
 ## **5. Differential expression analysis**
 
+Using the featureCounts data, a differential expression analysis was run using the R module DeSeq2. Prior to carrying out the analysis, the data had to be modified in several ways, for example merging the reads from all replicates into one matrix. See the R script in the code section for details. 
 
+MA Plot
+
+PCA
+
+Heatmap
 
 # References
 https://www.ecseq.com/support/ngs/why-has-reverse-read-a-worse-quality-than-forward-read-in-Illumina-sequencing
