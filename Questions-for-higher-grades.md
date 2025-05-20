@@ -110,7 +110,7 @@ SAM files are text based representations of reads aligned to a reference, where 
 
 26. *What percentage of your reads map back to your contigs? Why do you think that is?* 
 
-For both the R7 and HP126 reads, around 99.5% of reads mapped back to the assembled contigs. This is essentially all reads, meaning that both the RNA read data and the produced assemblies are of very good quality. Most likely, no major problems exist with the sequencing quality or assembly. 
+For both the R7 and HP126 reads, around 99.5% of reads mapped back to the assembled contigs. This is essentially all reads, meaning that both the RNA read data and the produced assemblies are of very good quality. Most likely, no major problems exist with the sequencing quality or assembly. It is also interesting to note that despite mapping all reads to the R7 assembly, almost all HP126 reads were mapped. This indicates a close phylogenetic relationship between the subspecies.
 
 27. *What do you interpret from your read coverage differences across the genome?* 
 
