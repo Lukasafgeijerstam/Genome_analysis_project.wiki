@@ -216,15 +216,15 @@ All six mapped RNA read files (three replicates from each subspecies) had a rate
 
 Using the featureCounts data, a differential expression analysis was run using the R module DeSeq2. Prior to carrying out the analysis, the data had to be modified in several ways, for example merging the reads from all replicates into one matrix. See the R script in the code section for details. 
 
-<img width="500" alt="bild" src="https://github.com/user-attachments/assets/3a2d56c3-229f-4b0b-b001-dba62c2b3e44">
+<img width="750" alt="bild" src="https://github.com/user-attachments/assets/3a2d56c3-229f-4b0b-b001-dba62c2b3e44">
 
 **_Figure 12._** _MA Plot of the DE analysis between R7 and HP126, showing the (log2fold) changes in expression between R7 and HP126 and the mean of normalized counts._  
 
-<img width="500" alt="bild" src="https://github.com/user-attachments/assets/79d54c4b-d1af-4d56-8e64-b12cd9fb0aa4">
+<img width="750" alt="bild" src="https://github.com/user-attachments/assets/79d54c4b-d1af-4d56-8e64-b12cd9fb0aa4">
 
 **_Figure 13._** _PCA plot created using the DE analysis data, specifying the use of two principal components. 99% of the variance can be explained by principal component 1, and clearly separates replicates from the two subspecies.
 
-<img width="500" alt="bild" src="https://github.com/user-attachments/assets/c046e501-85f6-445b-81a8-fb5d483221a2">
+<img width="750" alt="bild" src="https://github.com/user-attachments/assets/c046e501-85f6-445b-81a8-fb5d483221a2">
 
 **_Figure 14._** _Heatmap of the top 20 features in the DE analysis, sorted by adjusted p-value. The "conditions" are the different transcripts
 
