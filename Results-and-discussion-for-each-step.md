@@ -59,6 +59,8 @@ _Table 2: quality results from both assemblies. Include nr of contigs, total len
 
 _Conclusion: both assemblies are of good quality, especially R7. Later polishing will hopefully further improve the quality._
 
+_Lägg till assembly graph_
+
 ### **Mapping short reads**
 To further improve the quality of the assemblies, the Illumina reads were used to polish the already created assemblies. Initially, the trimmed short reads (see previous section) were mapped against the assembled genome using BWA. The command bwa mem, recommended for reads longer than 70 bp, was used for mapping, with standard parameter settings (which?). This resulted in a very high quality mapping for the R7 wild type - 100% of reads were mapped, 99.95% were properly paired, and no duplicates occurred. The same mapping quality was observed for the HP126 genome. Quality was checked using the "samtools flagstat" command.
 
