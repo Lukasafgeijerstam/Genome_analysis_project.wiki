@@ -222,7 +222,7 @@ Using the featureCounts data, a differential expression analysis was run using t
 
 <img width="750" alt="bild" src="https://github.com/user-attachments/assets/79d54c4b-d1af-4d56-8e64-b12cd9fb0aa4">
 
-**_Figure 13._** _PCA plot created using the DE analysis data, specifying the use of two principal components. 99% of the variance can be explained by principal component 1, and clearly separates replicates from the two subspecies.
+**_Figure 13._** _PCA plot created using the DE analysis data, specifying the use of two principal components. 97% of the variance can be explained by principal component 1, and clearly separates replicates from the two subspecies._
 
 <img width="750" alt="bild" src="https://github.com/user-attachments/assets/c046e501-85f6-445b-81a8-fb5d483221a2">
 
