@@ -214,19 +214,26 @@ All six mapped RNA read files (three replicates from each subspecies) had a rate
 
 ## **5. Differential expression analysis**
 
-Using the featureCounts data, a differential expression analysis was run using the R module DeSeq2. Prior to carrying out the analysis, the data had to be modified in several ways, for example merging the reads from all replicates into one matrix. See the R script in the code section for details. 
+Using the featureCounts data, a differential expression analysis was run using the R module DeSeq2. Prior to carrying out the analysis, the data had to be modified in several ways, for example merging the reads from all replicates into one matrix. See the R script in the code section for details.
 
-<img width="750" alt="bild" src="https://github.com/user-attachments/assets/3a2d56c3-229f-4b0b-b001-dba62c2b3e44">
+Below is an MA plot, showing the changes in expression between the subspecies and the mean of normalized counts for each transcript. A positive log-fold change means the gene is overexpressed in HP126, and negative means it is underexpressed. The most interesting datapoints are the the highly differently expressed genes with relatively high counts, such as the points towards the mid-bottom of the plot. Gray points are not to be taken into to large account, since they represent features with p-value > 0.1 - statistically insignificant results. The triangles are datapoints which fall outside of the plotted range. As can be seen in figure 12, quite a large number of genes with relatively high counts are clearly underexpressed in HP126 (negative log-fold change values). There are also many genes overexpressed in HP126, and while these are generally at higher counts (reads occur more frequently in the samples), the difference in expression compared with the wild-type is not as large.
 
-**_Figure 12._** _MA Plot of the DE analysis between R7 and HP126, showing the (log2fold) changes in expression between R7 and HP126 and the mean of normalized counts._  
+<img width="750" alt="bild" src="https://github.com/user-attachments/assets/7e5bf2e2-6b48-427b-aedc-01fe684b543a">
 
-<img width="750" alt="bild" src="https://github.com/user-attachments/assets/79d54c4b-d1af-4d56-8e64-b12cd9fb0aa4">
+**_Figure 12._** _MA Plot of the DE analysis between R7 and HP126, showing the (log2fold) changes in expression between R7 and HP126 and the mean of normalized counts for each transcript._  
 
-**_Figure 13._** _PCA plot created using the DE analysis data, specifying the use of two principal components. 97% of the variance can be explained by principal component 1, and clearly separates replicates from the two subspecies._
+To further analyze the expression differences between the subspecies, a heatmap with the top 20 differentially expressed genes was created, with genes sorted by adjusted p-value. These will thus be the genes with the most statistically significant differential expression. As can be seen in figure 13, the genes overexpressed in HP126 and R7 respectively clearly cluster together, with large between-group variation, and limited variation between samples. 
 
-<img width="750" alt="bild" src="https://github.com/user-attachments/assets/c046e501-85f6-445b-81a8-fb5d483221a2">
+To assess the biological functions of these genes, the corresponding annotations of some of the top DEGs were checked. Genes underexpressed in HP126 are annotated, for example, as "Phenolphthiocerol synthesis polyketide synthase type I Pks15/1", "Daunorubicin/doxorubicin resistance ABC transporter permease protein DrrA/B", "Lanthionine synthetase C-like protein" and "Erythronolide synthase%2C modules 1 and 2". Genes overexpressed in HP126 have annotations as "Lipoamide acyltransferase component of branched-chain alpha-keto acid dehydrogenase complex", "Extracellular small neutral protease precursor", "Glyoxalase-like domain protein", "3-methyl-2-oxobutanoate dehydrogenase subunit alfa/beta" and "Inner membrane ABC transporter permease protein YcjO", "glycerate dehydrogenase"
 
-**_Figure 14._** _Heatmap of the top 20 features in the DE analysis, sorted by adjusted p-value. The "conditions" are the different transcripts
+<img width="750" alt="bild" src="https://github.com/user-attachments/assets/bac7e67e-dbb3-4360-a465-f98f079d858f">
+
+**_Figure 13._** _Heatmap of the top 20 features in the DE analysis, sorted by adjusted p-value. The color intensity in each entry represents relative expression rate of a specified transcript in a sample._
+
+<img width="750" alt="bild" src="https://github.com/user-attachments/assets/ecdc6705-cea7-4d76-9de1-a715cca1d1f7">
+
+**_Figure 14._** _PCA plot created using the DE analysis data, specifying the use of two principal components. 97% of the variance can be explained by principal component 1, and clearly separates replicates from the two subspecies._
+
 
 # References
 https://www.ecseq.com/support/ngs/why-has-reverse-read-a-worse-quality-than-forward-read-in-Illumina-sequencing
