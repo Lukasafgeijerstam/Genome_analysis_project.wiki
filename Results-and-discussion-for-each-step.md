@@ -137,11 +137,15 @@ There are a few regions in the wildtype genome that don't have a match in the mu
 
 ## **1. Reads quality control**
 
-Before starting the transcriptomic analysis, the quality of the RNA reads was checked using FastQC. There are three reads per genome (R7 and HP126), and every read has both a reverse and forward strand. Hence, a total of 2x3x2=12 reads were quality controlled. The reads were between 25 and 75 bp, and the per base sequence quality was quite good compared to the short DNA reads. As for the DNA reads, the forward strands have a higher quality than reverse strands. Below (figures 8 and 9) is a representation of the per base sequence quality from the forward strands from one of the HP126 reads, and a reverse strand from one of the R7 reads.
+Before starting the transcriptomic analysis, the quality of the RNA reads was checked using FastQC. There are three reads per genome (R7 and HP126), and every read has both a reverse and forward strand. Hence, a total of 2x3x2=12 reads were quality controlled. The reads were between 25 and 75 bp, and the per base sequence quality was quite good compared to the short DNA reads. No major general difference in quality was found between the reverese and forward strands, as they show similar phred quality scores across the entire reads. Below (figures 8 and 9) is a representation of the per base sequence quality from the forward strands from one of the HP126 reads, and a reverse strand from one of the R7 reads.
 
-Figure 8. HP126 forward strand.
+<img width="750" alt="bild" src="https://github.com/user-attachments/assets/d5cc6d93-58df-44ea-8904-b2b5e2c294c4">
 
-Figure 9. R7 backward strand.
+_**Figure 8**. Per base sequence quality (Phred score) of one replicate from HP126 (forward strand)._
+
+<img width="750" alt="bild" src="https://github.com/user-attachments/assets/4b51dff3-0bfe-49d1-b6e5-e31c97688535">
+
+_**Figure 9**. Per base sequence quality (Phred score) of one replicate from R7 (backward strand)._
 
 One notable feature of the RNA reads is overrepresented sequences, with some sequences occurring in over 2% of samples for many of the reads. Removing poor quality bases is probably not as crucial as for the DNA reads, since the general quality is higher, but it is still probably beneficial for further analyses. Overrepresented sequences are expected to some degree in RNA-seq. since some genes will be expressed more than others, but some overrepresentation might be due to PCR errors.
 
@@ -212,6 +216,8 @@ With the annotation file used above being in .bed-format (reformatted from .gff 
 
 All six mapped RNA read files (three replicates from each subspecies) had a rate of successfully assigned alignments between 89 and 93%. This means that around 90% of mapped RNA reads were associated with an annotated transcript. This indicates a high quality annotation and correct RNA mapping. The main output of featureCounts was one count table in .txt-format for each subspecies. These were then used for differential expression analysis, to evaluate and analyze differences in gene expression between R7 and HP126. 
 
+For a histogram of the read counts per gene, see the "Read counting" section of "Questions for higher grades".
+
 ## **5. Differential expression analysis**
 
 Using the featureCounts data, a differential expression analysis was run using the R module DeSeq2. Prior to carrying out the analysis, the data had to be modified in several ways, for example merging the reads from all replicates into one matrix. See the R script in the code section for details.
@@ -224,11 +230,13 @@ Below is an MA plot, showing the changes in expression between the subspecies an
 
 To further analyze the expression differences between the subspecies, a heatmap with the top 20 differentially expressed genes was created, with genes sorted by adjusted p-value. These will thus be the genes with the most statistically significant differential expression. As can be seen in figure 13, the genes overexpressed in HP126 and R7 respectively clearly cluster together, with large between-group variation, and limited variation between samples. 
 
-To assess the biological functions of these genes, the corresponding annotations of some of the top DEGs were checked. Genes underexpressed in HP126 are annotated, for example, as "Phenolphthiocerol synthesis polyketide synthase type I Pks15/1", "Daunorubicin/doxorubicin resistance ABC transporter permease protein DrrA/B", "Lanthionine synthetase C-like protein" and "Erythronolide synthase%2C modules 1 and 2". Genes overexpressed in HP126 have annotations as "Lipoamide acyltransferase component of branched-chain alpha-keto acid dehydrogenase complex", "Extracellular small neutral protease precursor", "Glyoxalase-like domain protein", "3-methyl-2-oxobutanoate dehydrogenase subunit alfa/beta" and "Inner membrane ABC transporter permease protein YcjO", "glycerate dehydrogenase".
+To assess the biological functions of these genes, the corresponding annotations of some of the top DEGs were checked, using the Prokka annotation of R7 created using a reference genome. Genes underexpressed in HP126 are annotated, for example, as "Phenolphthiocerol synthesis polyketide synthase type I Pks15/1", "Daunorubicin/doxorubicin resistance ABC transporter permease protein DrrA/B", "Lanthionine synthetase C-like protein" and "Erythronolide synthase%2C modules 1 and 2". Genes overexpressed in HP126 have annotations as "Lipoamide acyltransferase component of branched-chain alpha-keto acid dehydrogenase complex", "Extracellular small neutral protease precursor", "Glyoxalase-like domain protein", "3-methyl-2-oxobutanoate dehydrogenase subunit alfa/beta" and "Inner membrane ABC transporter permease protein YcjO", "glycerate dehydrogenase". It should also be noted that some of these genes were marked as "hypothetical proteins" in this annotation.
 
 None of these annotations directly match the selected under- and overexpressed genes in the reference paper by Beganovic et al. However, many of the genes found here seem to be associated with similar functions as those discussed. For example, Beganovic et al. find that genes involved in branched-chain amino acid catabolism are upregulated in HP126, suggesting that this increases the supply of CoA-precursors to secondary metabolites, such as Acetyl-CoA. This would in turn be an explanation for the increased oxytetracyclin production in HP126. For example, subunits of the branched-chain α-ketoacid dehydrogenase complex are found to be upregulated - this is also the case in this project, with 3-methyl-2-oxobutanoate dehydrogenase subunit alfa/beta (both subunits upregulated here) being a part of this complex (https://en.wikipedia.org/wiki/3-methyl-2-oxobutanoate_dehydrogenase). The lipoamide acyltransferase part of this complex is also found among the top DEGs overexpressed in HP126 here, further strengthening the similarities of these results.
 
 Beganovic et al. found downregulation of genes associated with fatty acid anabolism, and such genes were also downregulated here, for example the gene encoding Phenolphthiocerol synthesis polyketide synthase type I Pks15/1, which is involved in the biosynthesis of a phenolic glycolipid (https://www.uniprot.org/uniprotkb/Q7TXK8/entry). Furthermore, they found that genes involved in the synthesis of other compounds with similar biosynthetic routes were downregulated. One of the genes downregulated in HP126 here was convicingly Erythronolide synthase, which is involved in the synthesis of the antibiotic erythromycin (https://en.wikipedia.org/wiki/Erythronolide_synthase). This indicates that competing routes to oxytetracycline production are underexpressed, to streamline the formation of oxytetracycline. 
+
+A searched in the previously mentioned annotation file for the keyword "oxytetracyclin" resulted in one hit, "Oxytetracycline polyketide synthase acyl carrier protein". The polyketide synthase that this protein is associated with synthesises oxytetracylcin (https://www-sciencedirect-com.ezproxy.its.uu.se/science/article/pii/S0021925819890804), and could thus be expected to be upregulated in HP126. Although not part of the top 20 DEGs, this gene is somewhat upregulated in HP126 according to this DE analysis, with a log2fold change of 1.83 and an adjusted p-value of 0.013 supporting the statistical significance of this finding. 
 
 <img width="750" alt="bild" src="https://github.com/user-attachments/assets/bac7e67e-dbb3-4360-a465-f98f079d858f">
 
@@ -239,7 +247,6 @@ Finally, a PCA was performed on the DE data (figure 14). This plot shows a clear
 <img width="750" alt="bild" src="https://github.com/user-attachments/assets/ecdc6705-cea7-4d76-9de1-a715cca1d1f7">
 
 **_Figure 14._** _PCA plot created using the DE analysis data, specifying the use of two principal components. 97% of the variance can be explained by principal component 1, and clearly separates replicates from the two subspecies._
-
 
 # References
 https://www.ecseq.com/support/ngs/why-has-reverse-read-a-worse-quality-than-forward-read-in-Illumina-sequencing
