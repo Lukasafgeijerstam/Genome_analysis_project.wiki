@@ -175,7 +175,7 @@ To visualize the two genomes, the Artemis Comparison Tool (ACT) was run using th
 
 _**Figure 7:** The figure shows the two genomes, with red fields representing forward matches found in BLAST and blue fields representing reverse matches. The R7 genome is displayed above, and the HP126 below._
 
-There are a few regions in the wildtype genome that don't have a match in the mutant, the longest one being 172kbp, from positions ~874k to ~1046k. These might be due to poor assembly quality, but could also indicate real differences that might contribute to the hyperproducing properties of the mutant. It is also worth noting that only the first (and largest) contig of each assembly map to each other. For R7, this is expected since the second contig likely represents the plasmid, while HP126 have larger unmapped regions in its three smaller contigs, likely explained by poor assembly quality. The completeness of the HP126 assembly was "only" 91%, and these smaller contigs not being able to map to a reference (either the HP126 ref. genome or the wildtype in this BLAST search) might constitute some of that differnce. OBS: kolla vad de kom fram till i artikeln.
+There are a few regions in the wildtype genome that don't have a match in the mutant, the longest one being 172kbp, from positions ~874k to ~1046k. These might be due to poor assembly quality, but could also indicate real differences that might contribute to the hyperproducing properties of the mutant. It is also worth noting that only the first (and largest) contig of each assembly map to each other. For R7, this is expected since the second contig likely represents the plasmid, while HP126 have larger unmapped regions in its three smaller contigs, likely explained by poor assembly quality. The completeness of the HP126 assembly was "only" 91%, and these smaller contigs not being able to map to a reference (either the HP126 ref. genome or the wildtype in this BLAST search) might constitute some of that differnce. 
 
 # Transcriptomic analysis
 
@@ -297,4 +297,20 @@ https://www.ecseq.com/support/ngs/why-has-reverse-read-a-worse-quality-than-forw
 
 https://github.com/rrwick/Porechop/blob/master/README.md
 
+https://www-nature-com.ezproxy.its.uu.se/articles/s41598-020-67153-9
+
 https://www-ncbi-nlm-nih-gov.ezproxy.its.uu.se/
+
+https://eggnog5.embl.de/
+
+https://sequencing.qcfail.com/articles/positional-sequence-bias-in-random-primed-libraries/
+
+https://github.com/lh3/bwa/blob/master/README.md
+
+https://en.wikipedia.org/wiki/3-methyl-2-oxobutanoate_dehydrogenase
+
+https://www.uniprot.org/uniprotkb/Q7TXK8/entry
+
+https://en.wikipedia.org/wiki/Erythronolide_synthase
+
+https://www-sciencedirect-com.ezproxy.its.uu.se/science/article/pii/S0021925819890804
