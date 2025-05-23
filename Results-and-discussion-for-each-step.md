@@ -293,6 +293,11 @@ Finally, a PCA was performed on the DE data (figure 14). This plot shows a clear
 **_Figure 14._** _PCA plot created using the DE analysis data, specifying the use of two principal components. 97% of the variance can be explained by principal component 1, and clearly separates replicates from the two subspecies._
 
 # References
+"Systems biology of industrial oxytetracycline
+production in Streptomyces rimosus: the secrets
+of a mutagenized hyperproducer". Beganovic et al. Microbial Cell Factories (2023) 22:222
+https://doi.org/10.1186/s12934-023-02215-x. 
+
 https://www.ecseq.com/support/ngs/why-has-reverse-read-a-worse-quality-than-forward-read-in-Illumina-sequencing
 
 https://github.com/rrwick/Porechop/blob/master/README.md
