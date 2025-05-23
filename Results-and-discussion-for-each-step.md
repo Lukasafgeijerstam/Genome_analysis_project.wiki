@@ -167,7 +167,7 @@ The HP126 genome was then compared to this database using the command blastn:
 
 The output of this command is a blastn file listing all full alignments between the genomes. To facilitate visualization and analysis of the output, the flag -outfmt 6 was used to generate a condensed tabular version of the results. After filtering hits with %id >=99%, longer than 100bp, E-value <= 1e-10 and bitscore >=100, a total of 48 hits remained. Unfiltered, 2167 hits were found. 
 
-A few very long hits could be of particular interest: three hits longer than 1 million base pairs, all with >99.99 %identity. These indicate extremely conserved regions, that have not changed at all between the wild type and the mutant. _see where the conserved regions are? identify SNPs?_
+A few very long hits could be of particular interest: three hits longer than 1 million base pairs, all with >99.99 %identity. These indicate extremely conserved regions, that have not changed at all between the wild type and the mutant.
 
 To visualize the two genomes, the Artemis Comparison Tool (ACT) was run using the two genomes and the BLASTN output. The ACT main comparison figure is shown in figure 7. It shows one major translocation between the wildtype and the mutant, which is visible as an inversion of a region close to the 3' end of the wildtype chromosome to close to the 5' end of the mutant (the larger blue field in the figure). All of the larger matches, including both the blue (reverse matches) and red (forward matches) fields have 99% identity. 
 
