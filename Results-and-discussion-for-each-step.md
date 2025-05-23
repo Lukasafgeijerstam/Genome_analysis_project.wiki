@@ -53,41 +53,62 @@ Another notable feature of the trimmed data is that the GC-content is kept at a 
 ## **3. Genome assembly**
 
 ### **Long read assembly**
-The long Nanopore reads were assembled using Flye, with standard parameter settings for Nanopore reads (what are these). Both the genome of the wild type R7 and the mutant HP126 were assembled, and the quality of the assemblies was evaluated using QUAST, comparing the assemblies to a provided reference genome (source?). Some of the key quality measures from the evaluations are presented in table 2 below, and the complete QUAST reports can be found in this repository. 
+The long Nanopore reads were assembled using Flye, with standard parameter settings for Nanopore reads:
 
-_Table 2: quality results from both assemblies. Include nr of contigs, total length, L50/L75, genome coverage_
+`flye --nano-raw "$input_file" --out-dir "$output_dir"`
 
-_Conclusion: both assemblies are of good quality, especially R7. Later polishing will hopefully further improve the quality._
+Both the genome of the wild type R7 and the mutant HP126 were assembled, and the quality of the assemblies was evaluated using QUAST. This requires comparison to a reference genome, and for this the assembly created in the article by Beganovic et al. was used (available as BioProjects PRJNA756560 (R7) and PRJNA853543 (HP126) at https://www-ncbi-nlm-nih-gov.ezproxy.its.uu.se/). Some of the key quality measures from the evaluations are presented in table 2 below, and the complete QUAST reports can be found in this repository. 
+
+_Table 2: Quality results from both assemblies, including nr of contigs, total length, L50/L75, genome coverage_
+
+|               | Nr of contigs  | Total length (bp) | L50 | N50        | Genome coverage | Indels |
+|---------------|----------------|-------------------|-----|------------|-----------------|--------|
+| R7 assembly   | 2              | 9,647,671         | 1   | 9,355,275  |99.930%          |5990    |
+| HP126 assembly| 4              | 8,766,603         | 1   | 6,991,805  |90.953%          |5287    |
+
+Both these assemblies show good quality - especially R7, which covers more than 99% of the reference assembly. Both L50 being 1, and the length of the longest contig (which in this case is equal to N50) being a large part of the entire assembly, are signs of high quality assemblies. There are still quite a large number of indels, and almost all of them are <= 5bp. This is expected with the relatively low resolution and high error rate of Nanopore reads, and can hopefully be adjusted by polishing with Illumina reads. 
 
 _Lägg till assembly graph_
 
 ### **Mapping short reads**
-To further improve the quality of the assemblies, the Illumina reads were used to polish the already created assemblies. Initially, the trimmed short reads (see previous section) were mapped against the assembled genome using BWA. The command bwa mem, recommended for reads longer than 70 bp, was used for mapping, with standard parameter settings (which?). This resulted in a very high quality mapping for the R7 wild type - 100% of reads were mapped, 99.95% were properly paired, and no duplicates occurred. The same mapping quality was observed for the HP126 genome. Quality was checked using the "samtools flagstat" command.
+To further improve the quality of the assemblies, the Illumina reads were used to polish the already created assemblies. Initially, the trimmed short reads (see previous section) were mapped against the assembled genome using BWA. The command bwa mem, recommended for Illumina reads longer than 70 bp, was used for mapping, with standard parameter settings:
+
+`bwa mem "$assembly_file" "$reads_file_1" "$reads_file_2" > "${output_dir}/aligned_assembly.sam`
+
+The aligned SAM-file was converted to a BAM-file, which in turn was indexed and sorted, to avoid very large files and to allow for downstream analysis. The alignment resulted in a very high quality mapping for the R7 wild type - 100% of reads were mapped, 99.95% were properly paired, and no duplicates occurred. The same mapping quality was observed for the HP126 genome. Quality was checked using the `samtools flagstat` command.
 
 ### **Polishing with short reads**
-After confirming that the Illumina reads were mapped correctly to the long read assembly, they were used to polish the assembly with Pilon. The quality of the polished assemblies is presented in table 3.
+After confirming that the Illumina reads were mapped correctly to the long read assembly, they were used to polish the assembly with Pilon:
 
-_Table 3: quality metrics of polished assembly._
+`pilon --genome $assembly_file --frags $bam_file --output polished_assembly --outdir $output_dir`
 
-_In conclusion, the quality of the assemblies was improved using Pilon, and the final assembly quality is deemed good enough to use the assembly for annotation and further analyses._
+The main quality metrics presented in table 2 (nr of contigs, L50, N50, genome coverage etc) were the similar or slighlty improved from the unpolished assembly. No major change was expected for these metrics, since the polishing mainly improves the resolution of the assembly and corrects smaller errors.
 
-The most notable change after polishing is the dramatic reduction of indels - from over 5000 in both genomes to around 300 and 60, respectively. This suggests that sequencing errors from the Nanopore reads have been successfully handled with the Illumina read polishing. The number of mismatches also increased, albeit less significantlly, as well as the size of the largest contig. The coverage barely increased during polishing, meaning that the biggest effect likely is in correcting smaller indel error. Altogether, this indicates that the polishing improved the quality of both assemblies. 
+The most notable change after polishing is a dramatic reduction of indels - from over 5000 in both genomes to 296 for HP126 and 64 for R7. This suggests that sequencing errors from the Nanopore reads have been successfully handled with the Illumina read polishing. The number of mismatches however increased, albeit much less significantlly. As previously mentioned, the coverage, N50, L50 and total length barely increased during polishing, meaning that the biggest effect likely is in correcting smaller indel error. Altogether, this indicates that the polishing improved the quality of both assemblies. 
 
 ### **Extra analysis - identifying SNPs**
 
-To further analyze the differences between the mutant HP126 and the wildtype R7, SNPs between the two assemblies were identified using the MUMmer module show-snps. Before that could be done, the assemblies were aligned using nucmer (another MUMmer module). The assemblies were also compared using MUMmerplot. A total of 174 SNPs were found between the assemblies, ocurring over more or less the entire genome. The red dots in the graph represent misaligned regions, such as SNPs (see figure 6). 
+To further analyze the differences between the mutant HP126 and the wildtype R7, SNPs between the two assemblies were identified using the MUMmer module show-snps. Before that could be done, the assemblies were aligned using nucmer (another MUMmer module):
 
-The 174 SNPs can be compared to 184 SNPs found in the paper, meaning most of these have likely been identified in this project as well. 
+`nucmer --prefix=R7_vs_HP126 $R7_assembly $HP126_assembly`
+
+`show-snps -Clr R7_vs_HP126.delta > R7_vs_HP126.snps`
+
+The assemblies were also compared using MUMmerplot. A total of 174 SNPs were found between the assemblies, ocurring over more or less the entire genome. The red dots in the graph represent misaligned regions, such as SNPs (see figure 6). 
+
+The 174 SNPs can be compared to 184 SNPs found in the paper, meaning most of these have likely been identified in this project as well.
 
 <img width="500" alt="bild" src="https://github.com/user-attachments/assets/7131e73c-71da-4175-862c-8b55172ef1b3">
 
-_**Figure 6**: Shows the mutant HP126 assembled genome aligned to the R7 wildtype genome. The red lines indicate a similar sequence between the genomes running in the same direction, and the blue line an inversion. The red dots represent smaller differences, such as SNPs or small indels, and the blue dots high similarity regions._
+_**Figure 6**: Shows the mutant HP126 assembled genome aligned to the R7 wildtype genome. R7 is presented on the x-axis and HP126 on the y-axis. The red lines indicate a similar sequence between the genomes running in the same direction, and the blue line an inversion. The red dots represent smaller differences, such as SNPs or small indels, and the blue dots high similarity regions._
 
 ## **4. Annotation**
 
 ### **Initial annotation using Prokka**
 
-The first annotation step was to run Prokka on both assembled genomes, to obtain both structural and functional annotations. The total number of found genes, both in the original paper and in this analysis are shown in table 4.
+The first annotation step was to run Prokka on both assembled genomes, to obtain both structural and functional annotations. Prokka uses the program Prodigal, a machine learning prediction algorithm, to predtict proteins from the given genome assembly. The total number of found genes, both in the original paper and in this analysis are shown in table 4. See command below:
+
+`prokka --outdir R7_prokka_output --prefix R7_annotation $R7_assembly`
 
 _**Table 4:** The table shows the number of genes/protein sequences found during annotation in both this project and the original paper, as well as the percentage of the genes in the original paper found in this project._ 
 
@@ -103,13 +124,36 @@ Regarding genes coding for functional RNA, 21 tRNA genes were found in both stra
 
 For the R7 wild-type, 55.3% of genes were classified as "hypothetical proteins" (4650 of 8406 genes), and for the HP126 mutant that ratio was 54.4% (4156 of 7640). This is in line with expectations for a de novo assembly of a non-model organism, and indicates no major problem with the initial annotation.
 
+Prokka outputs annotation files in various different formats giving different information about the annotations. An example output from a ".faa" file is the gene_ID (FGFF...), the name of the annotation and the associated aa sequence
+
+">FGFFFLIJ_00006 Protein-L-isoaspartate O-methyltransferase
+MCKT..."
+
+The same gene_ID in a ".gff" file instead gives the name of the gene, its position in the genome (both which contig and which position) whether it is located on the forward or reverse strand etc:
+
+"contig_2_pilon	Prodigal:002006	CDS	4969	5460	.	-	0	ID=FGFFFLIJ_00006;eC_number=2.1.1.77;Name=pcm_1;gene=pcm_1;inference=ab initio prediction:Prodigal:002006,protein motif:HAMAP:MF_00090;locus_tag=FGFFFLIJ_00006;product=Protein-L-isoaspartate O-methyltransferase"  
+
 ### **Extra analysis - Prokka annotation using a reference genome**
 
-To further improve the annotation, Prokka was run again, this time with reference annotations provided by the original paper (reference). By doing this, genes in the assemblies may be annotated better, and the amount of genes marked as "hypothetical proteins" will hopefully be lower. As it were, the wild-type R7 showed a decrease of "hypothetical protiens" to 33.0% (a total of 2778), and the HP126 mutant to 32.4% (2473 genes in total). This means that using a reference-guided annotation significantly increased the quality compared to the initial annotation.
+To further improve the annotation, Prokka was run again, this time with reference annotations provided by the original paper (available in the aforementioned NCBI BioProjects) (example annotatation for HP126 shown below):
+
+`prokka --outdir HP126_prokka_with_ref_output --prefix HP126_with_ref --proteins $HP126_ref_proteins $HP126_assembly`
+
+The parameter --proteins specifies that we use a .fasta file of previously annotated proteins to base the annotation on. By doing this, genes in the assemblies may be annotated better, and the amount of genes marked as "hypothetical proteins" will hopefully be lower. As it were, the wild-type R7 showed a decrease of "hypothetical protiens" to 33.0% (a total of 2778), and the HP126 mutant to 32.4% (2473 genes in total). This means that using a reference-guided annotation significantly increased the quality compared to the initial annotation.
 
 ### **Extra analysis - annotating the genome using eggNOGmapper**
 
-The final step in the annotation part of this project was to run eggNOGmapper on both genomes. The .faa protein files from the previous Prokka run (with reference genome) were used directly, with the input option --itype proteins in eggNOGmapper, to reduce running time. This was possible due to the high quality of these annotations. The results from eggNOGmapper are fundamentally different than from Prokka, since the softwares use different annotation algorithms. An overview of the results is given below. 
+The final step in the annotation part of this project was to run eggNOGmapper on both genomes. The results from eggNOGmapper are fundamentally different than from Prokka, since the softwares use different annotation algorithms. eggNOGmapper aligns input sequences against the eggNOG database (https://eggnog5.embl.de/), finding orthologous groups. Using orthologous genes, functional annotation is made easier, since function is often preserved accross species - between orthologs. The output is then a functional annotation, provided in different formats such as Gene Ontology and the KEGG pathway associated with the protein.
+
+Both nucleotide and protein sequences can be used as input to eggNOGmapper. In this case, the .faa protein files from the previous Prokka run with a reference genome were used directly. This meant that the gene prediction which eggNOGmapper does when provided with an unannotated genome is skipped, and the protein sequences are directly aligned to the eggNOG database. Orthologous groups are identified for the proteins, and a functional annotation is outputted. The command below was used (example for the HP126 annotation):
+
+`emapper.py --itype proteins -i $HP126_proteins -o HP126_eggnog_annotation`
+
+The input option --itype proteins specifies that the input file has protein sequences, in this case in a .faa format (shown as the variable "$HP126_proteins" above). The use of the .faa file was possible due to the high quality of these annotations, and aside from providing a reference of high quality, it reduces the running time significantly due to the skipped gene prediction.
+
+An example output from eggNOGmapper includes the gene_ID, statistical scores (E-value etc), information about orthologs found in the database, Gene Ontology term, details about the KEGG pathway etc:
+
+"FGFFFLIJ_00006	1463936.JOJI01000006_gene4313	2.13e-38	139.0	COG2518@1|root,COG2518@2|Bacteria,2IMWA@201174|Actinobacteria	201174|Actinobacteria	O	Protein-L-isoaspartate(D-aspartate) O-methyltransferase (PCMT)	-	-	-	-	-	-	-	-	-	-	-	-	PCMT"
 
 ## **5. Comparative genomics**
 
@@ -250,3 +294,7 @@ Finally, a PCA was performed on the DE data (figure 14). This plot shows a clear
 
 # References
 https://www.ecseq.com/support/ngs/why-has-reverse-read-a-worse-quality-than-forward-read-in-Illumina-sequencing
+
+https://github.com/rrwick/Porechop/blob/master/README.md
+
+https://www-ncbi-nlm-nih-gov.ezproxy.its.uu.se/
