@@ -184,38 +184,68 @@ One major reason for "fails" or metrics flagged red in FastQC is adapters being 
 
 4. *How many reads have been discarded after trimming?* 
 
+After trimming, 335,228 of the R7 short reads were discarded, and 248,332 of the HP126 reads.
+
 5. *How can this affect your future analyses and results?* 
+
+Since the removed reads were deemed to be of poor quality, it likely improves the quality of the polished assembly for which they are later to be used. There is however a risk that high-quality reads were removed, which would have given a higher quality assembly. In that sense, there is a trade-off between having high quality reads and keeping as much biological information as possible in our data.
 
 6. *How is the quality of your data after trimming?* 
 
+The quality of the short reads is improved after trimming - the per base sequence quality does not drop nearly as much towards the end of the reads, and the per base sequence content is kept slighlty more stable. The former is especially true for reverse strands, which normally have lower quality.
+
+After trimming the long reads, the quality was significantly improved - low quality bases in the beginning of reads were removed, and essentially all overrepresented sequences were removed, also meaning the sequence duplication levels were lowered. This was a big issue with the untrimmed long reads, and it is an issue that is well-known. 
+
 7. *What quality threshold did you choose for the leading/trailing/slidingwindow parameters, and why?*
+
+LEADING:3, TRAILING:20 SLIDINGWINDOW:4:20, MINLEN:150 were chosen as quality thresholds. The leading was set low since the quality of the bases in the beginning of reads was high, and trailing to 20 since the quality drops more towards the ends of the reads - these bases are more important to remove. Since the reads have length 150-300, and most are 300 bps long, any reads shorter than 150 are probably not reliable and were thus removed (using MINLEN:150). Finally, the slidingwindow 4:20 was used to remove bases with an average quality of below 20 over 4 positions, since this threshold is quite common for short reads, and most reads showed an average quality significantly higher than that.
 
 ### **Genome and Metagenome Assembly**
 
 8. *What are the k-mers? What are the problems and benefits of choosing a small or a large k-mer?* 
 
+A k-mer is a part of a sequence of length k. In terms of assembly algorithms, these are the important blocks for creating the assembly, as graph-based assemblies use these either as nodes or edges to create the assembled genome. A small k-mer means higher sensitivity since it will capture more overlaps, but makes the assembly graph more complex incresing the running time and making it harder to deal with repeats. A large k-mer handles repeats better and makes the algortihm less complex, at the potential cost of reduced sensitivity and missassembling certain regions of the genome.
+
 9. *Some assemblers can include a read-correction step before doing the assembly. What is this step doing?*
+
+Read correction fixes sequencing errors during the assembly process. If you have pre-processed reads of high quality, this step is usually not needed.
 
 ### **Annotation**
 
 10. *How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?* 
 
+The vast majority of features found in the Prokka annotation are "CDS" (protein coding sequences), as can be seen in for example the .gff files. For R7, 94 rRNA genes, 21 tRNA genes and one tmRNA gene were found in addition to the 8406 CDSs, and for HP126 the corresponding numbers were 90, 21, 1 and 7640. The original paper found 8365 CDSs in R7 and 8247 in HP126. Considering the HP126 assembly had a completeness of 91%, the lower number of genes is quite expected. The same holds true for R7, for which the completeness of this project's assembly was close to 100%. The numbers in the last row in the above table suggest that the numbers of found genes correspond quite well to the coverage of the assemblies in this project (from "Results and discussion for each part, section 4: Assembly).
+
 11. *How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?*
+
+For the R7 wild-type, 55.3% of genes were classified as "hypothetical proteins" (4650 of 8406 genes), and for the HP126 mutant that ratio was 54.4% (4156 of 7640). This is in line with expectations for a de novo assembly of a non-model organism, and indicates no major problem with the initial annotation. To tackle this problem, annotating the assemblies using a reference genome with an already existing annotation can be done. In this project, running Prokka with a reference annotation lead to a reduction in the number of "hypthetical proteins" to to 33.0% (a total of 2778) for R7, and 32.4% (2473 genes in total) for HP126. 
 
 ### **Homology search**
 
 14. *What is the e-value and the bitscore? How do they relate to your database’s size? Do we expect low or high values of e-values and bitscores for the best blast matches?*
 
+The E-value is the number of hits expected to see by chance in a database of the same size used in the alignment with an equal or higher score. The bit score is a normalized score calculated by BLAST, based on the alignment score, and gives a view of the general quality of the alignment. Thus, the best matches are expected to have low e-values and high bitscores.
+
 ### **Mapping**
 
 15. *What can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?* 
 
+One of the major challenges with mapping mRNA reads to a genome is the post-translational processing of mRNA. mRNA reads are usually read by converting the mRNA to cDNA, and if it has been processed, it will not match the DNA too well. Splicing of introns is probably the main issue, since it dramatically reduces the length and alters the design of the transcript. Since prokaryotes don't have any introns, this problem is much bigger for eukaryotic projects, and they normally have lower matching percentages of RNA reads. 
+
 16. *Why can there be reads that don’t align to genes? How does that relate to the type of sequencing data you are mapping?*
+
+Intronic regions is one explanation for reads not aligning, as discussed above. Additionally, the annotation might be of low quality, and there might be errors in the reads such as remaining adapters, primers or contamination from other sequences (or even species, depending on how the data was generated). If we have eukaryotic sequencing data, intronic reads might be a big problem. If we deal with mRNA reads, unannotated genes/low quality annotaions might be an issue. If we instead are mapping metagenomic data, there might be many transcripts that don't have a known associated gene, and might not properly align for that reason. 
 
 ### **Expression analyses**
 
 17. *What effect and implications does the p-value selection have on the expression results?*
 
+The p-value is a sign of the statistical significance of the results. Thus, a high p-value threshold might include hits that seem to be differentially expressed between the groups, but in reality are statistically insignificant (high sensitivity, low specificity). A low p-value threshold might risk excluding potentially important results, and thus implicates lower sensitivity, but higher specificity. 
+
 18. *What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?* 
 
+The q-value, or adjusted p-value, is the p-value adjusted for what is known as the false discovery rate (FDR). While the p-value can be used to evaluate if one result is probable or not given the null hypothesis, the q-value accounts for many hypotheses simoultaneously, since it tells the minimum FDR at which a test is significant. Thus, for DE analysis purposes, q-value is preferred to assess statistical significance, since we deal with many hypotheses - many features/genes over the whole genome.
+
 19. *What would you do to increase the statistical power of your expression analysis?*
+
+One of the most efficient ways of increasing the statistical power of the analysis is including more replicates per sample. As this analysis only included three replicates per subgroup, an increase to (for example) 5 would reduce the variance and lead to more confident, more statistically sound results and conclusions.
