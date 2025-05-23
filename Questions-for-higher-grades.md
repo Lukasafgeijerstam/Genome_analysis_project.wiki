@@ -98,10 +98,6 @@ BLASTN is used for matching nucleotide sequences against a nucleotide database, 
 
 The output format dictates how the BLAST matches will be shown - for example, the standard output --outfmt 0 outputs the entire sequences of all matches, together with quality measures such as E-value and bitscore, while the --outfmt 6 gives a more compressed tabular output with information about each match. Thus, depending on how the results should be used further, different output formats should be chosen.
 
-### **Phylogenetic placement**
-
-24. *How precise are the taxonomic IDs you got? a. How could you improve them? b. What are the implications of erroneous IDs to the analyses?*
-
 ### **Mapping**
 
 25. *What are SAM files and what information can we find in them? How are BAM files different from SAM files and why do we always want to have BAM instead of SAM files?* 
@@ -120,7 +116,7 @@ To quickly assess the coverage depth across the genomes, the coverage depth was 
 
 This generates a tab separated file with the positions and coverage of all mapped reads. This was plotted using matplotlib, to generate the following graph (showing only R7 for reference):
 
-READ COVERAGE R7 GRAPH
+![image](https://github.com/user-attachments/assets/95288f36-3e8b-4c4f-894b-b4fe64cbe1a2)
 
 A few positions in the genome are expressed at much higher rates than others - these are likely to be rRNA genes, since they are expressed to the highest degree. Around 80-90% of all bacterial RNA by amount is rRNA. Other positions have notable bigger depth, owing to the different expression of different parts of the genome. To properly assess the statistical significance of the expression profiles, and to see the differences between the expression of R7 and HP126, proper DE analysis is needed. 
 
@@ -134,15 +130,35 @@ Similar results were found for the R7 replicates.
 
 30. *What is the distribution of the counts per gene (plot a histogram of read counts per gene)? Are most genes expressed? How many counts would indicate that a gene is expressed?*
 
+Below is a histogram of the number of genes with different number of counts for HP126:
+
+![image](https://github.com/user-attachments/assets/deff3fad-2637-43f2-b1c2-5d763a179986)
+
+And similar for R7:
+
+![image](https://github.com/user-attachments/assets/c94528ef-1bb7-446f-bc7e-41ac6255f099)
+
+As can be seen in both graphs, a majority of genes have very low counts - most genes are hence probably not expressed. There is however a cluster of highly expressed genes with counts around 1.4*10e6. Since both subspecies have this cluster, these are probably genes that are universally highly expressed, such as for example rRNA genes.
+
+In general, a gene with a count above 10 can be considered to be expressed, although this is not a hard rule. 
+
 ### **Expression analyses**
 
 31. *If your expression results differ from those in the published article, why could it be?* 
 
+The exact genes found to be most differentially expressed are different from the article. This is not surprising, since there are many different factors contributing to giving these different results. The assemblies, although of great quality, are not equally similar, the HP126 assembly in this project for example only had a completeness of around 90%. This means that the reads may not have mapped in the completely same manner. The annotations can also be different, with many transcripts being "hypothetical proteins" here that might have been assigned function in the published article. Some of these might actually be the ones presented in the article. 
+
 32. *How do the different samples and replicates cluster together?* 
+
+When looking at the heatmap, the different replicates from each subspecies very clearly cluster together in terms of the most differentially expressed genes. The two subspecies also differ from each other in that regard. The same goes for the PCA plot, in which the between sample differnce is large and the within sample difference is small, the latter being especially true for R7. This further strengthens the differences in expression.  
 
 33. *How did you sort your differential expression results? Why?* 
 
+The results were sorted by adjusted p-value, since this gives a sound statistical measure of the observed differnces. A low p-adj.-value means that the result is statistically significant. Sorting by (log2fold) expression change can bias low count genes, which means that the results could be falsely interpretated as DEGs when they are not.
+
 34. *Do you need a normalization step? What would you normalize against? Does DESeq do it?*
+
+Normalization is required when running DeSeq2, to account for differences in sequencing depth and other possible differences between samples (R7 and HP126 in this case). This ensures that we analyze biological differences and not technical. It is carried out by DESeq, and does not require additional software. 
 
 ## **Grade 5**
 
