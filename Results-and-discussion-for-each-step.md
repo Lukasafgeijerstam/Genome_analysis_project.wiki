@@ -68,8 +68,6 @@ _Table 2: Quality results from both assemblies, including nr of contigs, total l
 
 Both these assemblies show good quality - especially R7, which covers more than 99% of the reference assembly. Both L50 being 1, and the length of the longest contig (which in this case is equal to N50) being a large part of the entire assembly, are signs of high quality assemblies. There are still quite a large number of indels, and almost all of them are <= 5bp. This is expected with the relatively low resolution and high error rate of Nanopore reads, and can hopefully be adjusted by polishing with Illumina reads. 
 
-_Lägg till assembly graph_
-
 ### **Mapping short reads**
 To further improve the quality of the assemblies, the Illumina reads were used to polish the already created assemblies. Initially, the trimmed short reads (see previous section) were mapped against the assembled genome using BWA. The command bwa mem, recommended for Illumina reads longer than 70 bp, was used for mapping, with standard parameter settings:
 
