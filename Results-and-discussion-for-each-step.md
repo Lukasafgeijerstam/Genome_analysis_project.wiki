@@ -193,23 +193,29 @@ One notable feature of the RNA reads is overrepresented sequences, with some seq
 
 ## **2. Reads preprocessing**
 
+_OBS: Minor changes were made to this section the 28/5 -25, after the final hand-in date. These include adding plots from MultiQC and FastQC, as well as the number of reads before and after trimming. No new discussions were added._
+
 Trimmomatic was run on the RNA reads with the following parameters:
 
 `ILLUMINACLIP:"$adapters":2:30:10 LEADING:6 TRAILING:5 SLIDINGWINDOW:4:20 MINLEN:25`
 
 For further explanation of these parameters, see "Questions for higher grades".
 
-Nr of reads before and after trimming: 
+Before trimming, each replicate had between 9.9 and 11.1 million reads. Trimming removed between 940 000 and 1.4 million reads from each replicate, meaning the final amounts used for further analyses were between 8.7 and 10.2 million reads/replicate.
 
-The mean quality score was slighlty improved after trimming, from a bit under 35 on average to a bit over 35. More notably, all reads have a more even high quality after trimming. Another intresting feature See figure 10.
+The mean quality score was slighlty improved after trimming, from a bit under 35 on average to a bit over 35. More notably, all reads have a more even high quality after trimming. See figure 10 for the average per base quality score before and after trimming, for all analyzed samples.
 
-Figure 10. Average quality scores before and after trimming (MultiQC). 
+<img width="750" alt="bild" src="https://github.com/Lukasafgeijerstam/Genome_analysis_project/blob/main/01-quality_control/RNA_fastqc_output/fastqc_per_base_sequence_quality_plot.png?raw=true"> <img width="750" alt="bild" src="https://github.com/Lukasafgeijerstam/Genome_analysis_project/blob/main/01-quality_control/RNA_fastqc_output/fastqc_per_base_sequence_quality_plot%20(1).png?raw=true">
+
+_**Figure 10**. Average per base quality scores for all analyzed RNA read samples before (left/upper plot) and after trimming (right/lower plot). The plots were generated with MultiQC._
 
 The number of overrepresented sequences is more or less the same after trimming, which is to be expected. Trimmomatic doesn't target or remove overrepresented sequences, and the overrepresentation might be a sign of overexpression worth noting in the transcriptomic analysis. 
 
-All reads "fail" FastQC with regards to per base sequence content both before and after trimming, which might suggest this not being such a big issue for these reads. The per base sequence content is much more variable in the RNA reads compared to the DNA reads. In the 5' ends of the reads, there is a bias towards certain nucleotides, visible for example in figure 11 (per base sequence content from the forward strand of ...). This is likely due to a bias in the priming step of library preparation, and suggests no major issue for downstream analyses (mapping etc.) (https://sequencing.qcfail.com/articles/positional-sequence-bias-in-random-primed-libraries/).
+All reads "fail" FastQC with regards to per base sequence content both before and after trimming, which might suggest this not being such a big issue for these reads. The per base sequence content is much more variable in the RNA reads compared to the DNA reads. In the 5' ends of the reads, there is a bias towards certain nucleotides, visible for example in figure 11 (per base sequence content from the forward strand of HP126). This is likely due to a bias in the priming step of library preparation, and suggests no major issue for downstream analyses (mapping etc.) (https://sequencing.qcfail.com/articles/positional-sequence-bias-in-random-primed-libraries/).
 
-Figure 11. Per base sequence quality from one read, fastQC.
+<img width="1000" alt="bild" src="https://github.com/user-attachments/assets/510f7b07-bad0-494c-b529-ba0ae650b49f">
+
+_**Figure 11.** Per base sequence quality from one replicate of the HP126 forward strand._ 
 
 Altogheter, the quality of the trimmed RNA reads is deemed good enough to be used for further analyses.
 
